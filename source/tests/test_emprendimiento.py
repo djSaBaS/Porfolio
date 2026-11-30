@@ -4,13 +4,16 @@ import json
 from pathlib import Path
 # Se ejecutan las pruebas con la biblioteca estándar.
 import unittest
+# Se permite importar los módulos locales independientemente del orden de descubrimiento.
+import sys
+# Se fija la raíz de la fuente antes de importar sus módulos.
+ROOT = Path(__file__).resolve().parents[1]
+# Se añade únicamente la carpeta local del proyecto.
+sys.path.insert(0, str(ROOT))
 # Se importa el generador que produce las fichas reales.
 from emprendimiento import card, entrepreneurship_pages, entrepreneurship_cv
 # Se importa el modelo de rutas que usa el gráfico.
 from graph import graph_routes, metro_graph
-
-# Se mantiene una ruta fija a los datos editoriales.
-ROOT = Path(__file__).resolve().parents[1]
 
 # Se validan los requisitos principales de la tercera área.
 class EntrepreneurshipTests(unittest.TestCase):
