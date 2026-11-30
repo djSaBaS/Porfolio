@@ -195,7 +195,7 @@ cv_body = ('<p><strong>DESARROLLADOR WEB SÉNIOR PHP / FULL STACK</strong> · Ma
            '<p><a href="mailto:juanantoniosanchezplaza@hotmail.com">juanantoniosanchezplaza@hotmail.com</a> · '
            '<a href="https://www.linkedin.com/in/juanantoniosanchezplaza/">LinkedIn</a> · '
            '<a href="https://github.com/djSaBaS">GitHub</a></p>'
-           '<p><a class="button primary" href="/assets/cv-juan-antonio-sanchez-plaza-senior-php.pdf" download>Descargar CV sénior PHP en PDF (2 páginas)</a></p>'
+           '<p><a class="button primary" href="/assets/cv-juan-antonio-sanchez-plaza-senior-php.pdf" download>Descargar CV sénior PHP en PDF</a></p>'
            '<h2>Perfil profesional</h2><p>Desarrollador web sénior con más de 10 años de experiencia en aplicaciones corporativas. '
            'Especializado en PHP, MySQL/MariaDB, JavaScript y automatización con Python. '
            'Experiencia en 8 aplicaciones desarrolladas o mantenidas, con responsabilidad directa de análisis, decisiones técnicas, '

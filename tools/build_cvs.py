@@ -46,16 +46,12 @@ def products_summary():
 def professional_body():
     # Se reutiliza el CV HTML normalizado y ya anonimizado.
     content = (ROOT / 'cv/index.html').read_text(encoding='utf-8')
-    # Se extrae exclusivamente el contenido principal generado por el proyecto.
-    main = content.split('<main class="document-page">', 1)[1].split('</main>', 1)[0]
-    # Se retira el enlace de retorno y el encabezado repetido.
-    main = main.split('</h1>', 1)[1]
-    # Se elimina el bloque de descarga del PDF dentro del propio PDF.
-    start = main.index('<p><a class="button primary"')
-    # Se delimita el párrafo de descarga conocido.
-    end = main.index('</p>', start) + len('</p>')
-    # Se devuelve el contenido curricular sin navegación de descarga.
-    return header('CV sénior PHP / Full Stack') + main[:start] + main[end:]
+    # Se conserva el cuerpo normalizado a partir del perfil, sin repetir la cabecera.
+    profile = '<h2>Perfil profesional</h2>'
+    # Se separa la navegación y la cabecera originales del documento.
+    main = content.split(profile, 1)[1].split('</main>', 1)[0]
+    # Se incluye únicamente el contenido profesional y los proyectos autorizados.
+    return header('CV sénior PHP / Full Stack') + profile + main
 
 # Se genera una trayectoria general o completa a partir de los datos existentes.
 def chronology_body(full):
@@ -73,8 +69,16 @@ def chronology_body(full):
     parts.append('<h2>Emprendimiento y proyectos propios</h2>')
     # Se publica el catálogo independiente sin atribuir titularidad no confirmada.
     for item in ENTRE['products']:
-        # Se mantiene el estado individual de cada iniciativa.
-        parts.append(entry(item['name'], item['period'] + ' · ' + item['state'], item['description'], item.get('stack', '')))
+        # Se reserva el proyecto de titularidad no confirmada para otra sección.
+        if item['id'] != 'diario-el-viso':
+            # Se mantiene el estado individual de cada iniciativa.
+            parts.append(entry(item['name'], item['period'] + ' · ' + item['state'], item['description'], item.get('stack', '')))
+    # Se separa el proyecto editorial histórico sin atribuir propiedad.
+    parts.append('<h2>Otros proyectos editoriales</h2>')
+    # Se recupera exclusivamente el proyecto de titularidad no confirmada.
+    historical = next(item for item in ENTRE['products'] if item['id'] == 'diario-el-viso')
+    # Se mantiene la actividad documentada y su estado histórico.
+    parts.append(entry(historical['name'], historical['period'], historical['description'], historical.get('stack', '')))
     # Se distinguen los trabajos realizados para clientes.
     parts.append('<h2>Desarrollo y mantenimiento web para clientes</h2><p>' + esc(ENTRE['webStack']) + '</p>')
     # Se conservan nombres, periodos y autoría cuando consta.

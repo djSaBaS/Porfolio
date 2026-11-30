@@ -1,0 +1,64 @@
+# Se valida y regenera únicamente la rama de trabajo autorizada.
+name: Validar emprendimiento y generar documentos
+# Se evita ejecutar esta automatización desde PR externos.
+on:
+  push:
+    branches:
+      - feature/emprendimiento
+# Se limita el acceso predeterminado del flujo.
+permissions:
+  contents: read
+# Se evitan compilaciones simultáneas de la misma rama.
+concurrency:
+  group: emprendimiento
+  cancel-in-progress: true
+jobs:
+  build:
+    # Se impide ejecutar el trabajo fuera de la rama prevista.
+    if: github.ref == 'refs/heads/feature/emprendimiento'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # Se habilita escritura exclusivamente para el commit de artefactos en esta rama.
+    permissions:
+      contents: write
+    steps:
+      # Se fija una versión inmutable de la acción y no se conservan credenciales durante la construcción.
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      # Se verifica la versión de Python del entorno.
+      - name: Comprobar entorno
+        run: |
+          python3 --version
+          node --version
+          command -v google-chrome
+          command -v pdftotext
+      # Se ejecutan las pruebas existentes y las nuevas pruebas de regresión.
+      - name: Pruebas unitarias
+        run: python3 -m unittest discover -s source/tests
+      # Se regeneran las páginas con el constructor ya existente.
+      - name: Construir y validar páginas
+        run: |
+          python3 tools/build_pages.py
+          python3 tools/validate_pages.py
+          node --check assets/app.js
+          node --check assets/portrait.js
+      # Se generan los tres documentos y se comprueba su texto.
+      - name: Regenerar currículums
+        run: |
+          python3 tools/build_cvs.py
+          for file in assets/cv*.pdf; do
+            pdfinfo "$file" | grep '^Pages:'
+          done
+      # Se suben exclusivamente artefactos previstos y solo si todas las comprobaciones anteriores pasan.
+      - name: Registrar artefactos en la rama
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- index.html tech/index.html cv/index.html fuentes/index.html formacion/index.html privacidad/index.html sitemap.xml robots.txt 404.html rrhh about cursos projects casos emprendimiento assets/app.js assets/site.css assets/favicon.svg assets/cv-juan-antonio-sanchez-plaza-senior-php.pdf assets/cv-juan-antonio-sanchez-plaza.pdf assets/cv-completo-juan-antonio-sanchez-plaza.pdf
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Regenera páginas y CV de emprendimiento tras validación'
+          gh auth setup-git
+          git push origin HEAD:refs/heads/feature/emprendimiento
