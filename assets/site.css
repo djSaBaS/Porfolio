@@ -487,6 +487,17 @@ html[data-mode=tech] .graph-viewport{background-image:radial-gradient(var(--line
 /* Se limitan márgenes y se facilitan pulsaciones en pantallas móviles. */
 @media(max-width:600px){.graph-reading-guide{padding:14px;margin-top:16px}.graph-guide-steps{gap:8px}.graph-guide-steps li{padding:11px}.graph-help>summary{min-height:48px;padding:13px 14px}.graph-help-grid{padding:0 14px 17px}.graph-toolbar button{min-width:44px;min-height:44px}.graph-legend{gap:10px;padding:14px}.graph-legend span{line-height:1.5;overflow-wrap:anywhere}}
 
+/* Se presenta la actividad independiente a la derecha del eje profesional. */
+.timeline-row.project{padding-left:calc(50% + 40px);display:block}
+/* Se conecta la tarjeta independiente con el eje central. */
+.timeline-row.project:after{left:calc(50% + 7px)}
+/* Se conserva un color diferenciado sin depender solo de él. */
+[data-branch=emprendimiento]{--branch:#55b6a8}
+/* Se permite que las tres áreas se adapten a pantallas estrechas. */
+.entrepreneurship-nav{flex-wrap:wrap;width:fit-content;max-width:100%;margin-block:18px}
+/* Se mantienen los controles accesibles en móvil. */
+@media(max-width:600px){.header-actions{flex-wrap:wrap;margin-left:0;width:100%}.mode-switch{flex-wrap:wrap;white-space:normal}.timeline-row.project{padding-left:35px;padding-right:0;text-align:left}.timeline-row.project:after{left:15px;width:20px}}
+
 /* Se superponen las dos imágenes originales dentro de un control accesible. */
 .portrait-swap{display:grid;position:relative;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:transparent;overflow:hidden;cursor:pointer;color:inherit}
 /* Se conserva el encuadre de la fotografía al mostrar la ilustración. */
