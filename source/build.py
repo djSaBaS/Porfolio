@@ -8,6 +8,8 @@ from graph import metro_graph, hero_graph, graph_legend
 from pathlib import Path
 # Se generan casos y resúmenes desde datos editoriales escapados.
 from presentation import cases_section, contribution_section, education_selection, case_body, case_path
+# Se compone la tercera área desde un catálogo editorial independiente.
+from emprendimiento import entrepreneurship_pages, entrepreneurship_cv
 # Se fija la raíz de esta implementación independiente.
 ROOT = Path(__file__).resolve().parent
 # Se determina el directorio que Sites servirá de forma estática.
@@ -16,6 +18,8 @@ DIST = ROOT / 'dist'
 DATA = json.loads((ROOT / 'src/career.json').read_text(encoding='utf-8'))
 # Se carga contenido editorial autorizado para las dos audiencias.
 PRESENTATION = json.loads((ROOT / 'src/presentation.json').read_text(encoding='utf-8'))
+# Se leen los proyectos independientes sin consultar sistemas privados.
+ENTREPRENEURSHIP = json.loads((ROOT / 'src/emprendimiento.json').read_text(encoding='utf-8'))
 # Se conserva el origen devuelto por el registro real de Sites.
 ORIGIN = 'https://juan-antonio-sanchez-plaza-trayectoria.woodywood1.chatgpt.site'
 # Se indexan las ramas para evitar búsquedas y definiciones duplicadas.
@@ -65,7 +69,7 @@ def timeline_row(event):
     # Se marca el solapamiento mediante una nota textual y no solo por color.
     overlap = '<span class="overlap-note">Actividad simultánea con otras etapas ↔</span>' if event['kind'] == 'work' and concurrent(event) else ''
     # Se reserva el resumen extenso para los empleos de mayor contexto.
-    summary = f'<p>{escape(event["summary"])}</p>' if event['kind'] == 'work' else ''
+    summary = f'<p>{escape(event["summary"])}</p>' if event['kind'] in {'work', 'project'} else ''
     # Se añaden atributos de filtro con valores normalizados de la fuente común.
     attributes = f'data-event="{escape(event["id"])}" data-branch="{event["branch"]}" data-kind="{event["kind"]}" data-start="{event["start"]}" data-end="{boundary(event["end"], True)}" data-official="{str(event["official"]).lower()}"'
     # Se devuelve una estación con alternativa nativa de detalles cuando falta JavaScript.
@@ -99,7 +103,7 @@ def build_page(mode):
     # Se estructura el perfil real con enlaces a sus dos cuentas públicas.
     person = {'@type': 'Person', '@id': ORIGIN + '/#person', 'name': DATA['profile']['name'], 'alternateName': ['Sabas', 'djSaBaS'], 'jobTitle': DATA['profile']['role'], 'description': 'Desarrollador web sénior con más de 10 años de experiencia en aplicaciones corporativas PHP, mantenimiento evolutivo y automatización Python.', 'url': ORIGIN + '/', 'sameAs': [DATA['profile']['github'], DATA['profile']['linkedin']], 'knowsAbout': ['Desarrollo sénior PHP', 'MySQL y MariaDB', 'JavaScript', 'Desarrollo Full Stack', 'Automatización de procesos con Python', 'WordPress']}
     # Se describe cada página de perfil sin utilizar propiedades de ofertas laborales.
-    schema = {'@context': 'https://schema.org', '@type': 'ProfilePage', 'url': canonical, 'dateModified': '2026-11-23', 'mainEntity': person}
+    schema = {'@context': 'https://schema.org', '@type': 'ProfilePage', 'url': canonical, 'dateModified': '2026-11-30', 'mainEntity': person}
     # Se usa un título inequívoco y específico para cada audiencia.
     title = 'Juan Antonio Sánchez Plaza · Sabas | ' + ('Desarrollo PHP, Python y proyectos técnicos' if mode == 'tech' else 'Desarrollador sénior PHP / Full Stack · CV y portfolio')
     # Se mantiene la descripción limitada a especialidades respaldadas por las fuentes.
@@ -170,6 +174,12 @@ def document_page(title, body, path, description=None):
 for audience in ['hr', 'tech']:
     # Se construye una ruta única y canónica para cada modo.
     build_page(audience)
+# Se crean la tercera área y sus fichas indexables con el mismo generador.
+entrepreneur_pages = entrepreneurship_pages(ENTREPRENEURSHIP)
+# Se publica cada documento en una ruta determinada por el catálogo validado.
+for path, title, body, description in entrepreneur_pages:
+    # Se reutilizan metadatos y estilos locales.
+    document_page(title, body, path, description)
 # Se generan casos enlazables con estado y fuentes explícitos.
 for case in PRESENTATION['cases']:
     # Se valida la ruta antes de crear el documento de cada caso.
@@ -218,6 +228,8 @@ for event in sorted([item for item in EVENTS if item['id'] in selected_training]
     cv_body += f'<article class="cv-entry"><h3>{escape(event["title"])}</h3><p>{escape(event["entity"])} | {escape(event["dates"])} | {escape(event["category"])}</p></article>'
 # Se explica dónde consultar la trayectoria anterior sin mezclarla en el CV sénior.
 cv_body += '<p>Trayectoria profesional y formación histórica completas en <a href="/?view=hr#trayectoria">el portfolio interactivo</a>.</p>'
+# Se añade un resumen profesional de las iniciativas independientes.
+cv_body += entrepreneurship_cv(ENTREPRENEURSHIP)
 # Se escribe el CV clásico en una ruta limpia independiente.
 document_page('Juan Antonio Sánchez Plaza', cv_body, 'cv', 'CV de Juan Antonio Sánchez Plaza, desarrollador web sénior PHP / Full Stack: experiencia, automatización Python y proyectos corporativos.')
 # Se publica una explicación de privacidad ajustada al funcionamiento real de la página.
@@ -227,9 +239,9 @@ document_page('Fuentes y criterios de contenido', '<p>Contenido revisado el 23 d
 # Se proporciona una página de error útil para rutas inexistentes.
 (DIST / '404.html').write_text('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Página no encontrada · Sabas</title><link rel="stylesheet" href="/assets/site.css"></head><body><main class="document-page"><h1>Esta estación no existe.</h1><p>Puedes volver al recorrido principal.</p><a class="button primary" href="/">Volver al currículum</a></main></body></html>', encoding='utf-8', newline='\r\n')
 # Se publica un sitemap con las rutas canónicas realmente generadas.
-paths = ['', 'tech/', 'formacion/', 'cv/', 'privacidad/', 'fuentes/'] + [case_path(case).lstrip('/') for case in PRESENTATION['cases']]
+paths = ['', 'tech/', 'formacion/', 'cv/', 'privacidad/', 'fuentes/'] + [case_path(case).lstrip('/') for case in PRESENTATION['cases']] + [page[0] + '/' for page in entrepreneur_pages]
 # Se permite que los buscadores descubran páginas sin interpretar JavaScript.
-(DIST / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{ORIGIN}/{path}</loc><lastmod>2026-11-23</lastmod></url>' for path in paths) + '</urlset>\n', encoding='utf-8', newline='\r\n')
+(DIST / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{ORIGIN}/{path}</loc><lastmod>2026-11-30</lastmod></url>' for path in paths) + '</urlset>\n', encoding='utf-8', newline='\r\n')
 # Se declara la ubicación de sitemap sin bloquear el contenido profesional.
 (DIST / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {ORIGIN}/sitemap.xml\n', encoding='utf-8', newline='\r\n')
 # Se crea un favicon vectorial propio con una bifurcación conceptual.

@@ -52,6 +52,12 @@
       "label": "Automatización e IA",
       "code": "feature/automatizacion-ia",
       "color": "#d9d88a"
+    },
+    {
+      "id": "emprendimiento",
+      "label": "Emprendimiento",
+      "code": "feature/emprendimiento",
+      "color": "#55b6a8"
     }
   ],
   "events": [
@@ -1085,6 +1091,114 @@
       "hours": null,
       "status": "Certificado personal FREMAP revisado, 11 de mayo de 2020. No se indica duración en horas en el documento.",
       "source": "https://github.com/djSaBaS/Porfolio/blob/main/assets/json/datos.json"
+    },
+    {
+      "id": "entre-dj",
+      "kind": "project",
+      "title": "DJ SaBaS",
+      "entity": "Emprendimiento y proyectos personales",
+      "start": "2000",
+      "end": "2025",
+      "dates": "2000–2025 · actividad intermitente",
+      "branch": "emprendimiento",
+      "official": false,
+      "category": "Actividad independiente / proyecto",
+      "summary": "Fiestas municipales de Berrocalejo (Cáceres), 2000–2006. Semifinalista del concurso amateur de DJ de la Comunidad de Madrid, centro comercial Opción (Getafe), 2001. Pub en Navalmoral de la Mata (Cáceres), 2001–2002. Pub El Burladero (Getafe), 2004. Fiestas y eventos privados en Madrid, 2023–2025. Fiesta de antiguos alumnos del Colegio Base de Alcobendas, más de 700 asistentes según el titular, 2025.",
+      "skills": [
+        "DJ",
+        "Eventos",
+        "Producción musical"
+      ],
+      "hours": null,
+      "status": "Datos facilitados por el titular el 30 de noviembre de 2026.",
+      "source": "https://djsabas.github.io/Porfolio/emprendimiento/"
+    },
+    {
+      "id": "entre-servicios-web",
+      "kind": "project",
+      "title": "Servicios web y proyectos editoriales",
+      "entity": "Emprendimiento y proyectos personales",
+      "start": "2010",
+      "end": null,
+      "dates": "2010–2026 · proyectos independientes",
+      "branch": "emprendimiento",
+      "official": false,
+      "category": "Actividad independiente / proyecto",
+      "summary": "Diseño, desarrollo y mantenimiento web; proyectos propios y clientes. Los periodos individuales figuran en Emprendimiento.",
+      "skills": [
+        "WordPress",
+        "PHP",
+        "MySQL",
+        "Hosting"
+      ],
+      "hours": null,
+      "status": "Datos facilitados por el titular el 30 de noviembre de 2026.",
+      "source": "https://djsabas.github.io/Porfolio/emprendimiento/"
+    },
+    {
+      "id": "entre-software-calderas",
+      "kind": "project",
+      "title": "Software a medida",
+      "entity": "Emprendimiento y proyectos personales",
+      "start": "2018",
+      "end": "2020",
+      "dates": "2018–2020",
+      "branch": "emprendimiento",
+      "official": false,
+      "category": "Actividad independiente / proyecto",
+      "summary": "Aplicación web a medida para digitalizar y centralizar la gestión de salas de calderas. Cliente no publicado hasta confirmar autorización.",
+      "skills": [
+        "PHP",
+        "MySQL"
+      ],
+      "hours": null,
+      "status": "Datos facilitados por el titular el 30 de noviembre de 2026.",
+      "source": "https://djsabas.github.io/Porfolio/emprendimiento/"
+    },
+    {
+      "id": "entre-statsfut",
+      "kind": "project",
+      "title": "StatsFut",
+      "entity": "Emprendimiento y proyectos personales",
+      "start": "2024",
+      "end": null,
+      "dates": "2024–actualidad",
+      "branch": "emprendimiento",
+      "official": false,
+      "category": "Actividad independiente / proyecto",
+      "summary": "Ecosistema para recoger, procesar y analizar estadísticas de fútbol. Visión artificial para detectar y seguir jugadores y balón, con automatización progresiva de estadísticas deportivas.",
+      "skills": [
+        "Python",
+        "PHP",
+        "OpenCV",
+        "YOLO"
+      ],
+      "hours": null,
+      "status": "Datos facilitados por el titular el 30 de noviembre de 2026.",
+      "source": "https://djsabas.github.io/Porfolio/emprendimiento/"
+    },
+    {
+      "id": "entre-mentiroso",
+      "kind": "project",
+      "title": "El Mentiroso del Fútbol",
+      "entity": "Emprendimiento y proyectos personales",
+      "start": "2026",
+      "end": null,
+      "dates": "2026–actualidad",
+      "branch": "emprendimiento",
+      "official": false,
+      "category": "Actividad independiente / proyecto",
+      "summary": "Juego multijugador de conocimientos futbolísticos basado en pujas, estrategia, preguntas y desafíos. Modalidades presencial y online.",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Supabase",
+        "PWA"
+      ],
+      "hours": null,
+      "status": "Datos facilitados por el titular el 30 de noviembre de 2026.",
+      "source": "https://djsabas.github.io/Porfolio/emprendimiento/"
     }
   ],
   "projects": [
@@ -1165,7 +1279,7 @@
       {
         "id": "main",
         "label": "Mi trayectoria",
-        "description": "Eje cronológico de mi recorrido. La formación oficial se sitúa directamente sobre main; las demás experiencias y aprendizajes aparecen en ramas conectadas.",
+        "description": "Eje cronológico de mi recorrido. La formación oficial se sitúa directamente sobre main; las demás experiencias, aprendizajes e iniciativas aparecen en ramas conectadas.",
         "code": "main",
         "parent": null,
         "sectors": [
@@ -1274,6 +1388,25 @@
           {
             "start": "2024-11",
             "end": null
+          }
+        ]
+      },
+      {
+        "id": "emprendimiento",
+        "label": "Emprendimiento y proyectos personales",
+        "description": "Iniciativas propias, servicios independientes, creación de productos y actividad musical intermitente.",
+        "code": "feature/emprendimiento",
+        "parent": "main",
+        "sectors": [
+          "emprendimiento"
+        ],
+        "color": "#55b6a8",
+        "y": 2050,
+        "periods": [
+          {
+            "start": "2000",
+            "end": null,
+            "labelDirection": 1
           }
         ]
       }

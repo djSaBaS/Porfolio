@@ -5,7 +5,7 @@ import re
 # Se comprueba que cada fecha tenga componentes reales del calendario.
 from datetime import date
 # Se reserva una altura suficiente para separar fichas, vías y formación de IA.
-MAP_HEIGHT = 1860
+MAP_HEIGHT = 2300
 # Se reserva una rampa inferior a un año para dejar los hitos tardíos en el tramo plano.
 MAX_RAMP_RUN = 90
 # Se calcula el mes de un hito manteniendo la precisión declarada en la fuente.
@@ -217,7 +217,7 @@ def metro_graph(data):
     # Se sitúa main en el centro como en el esquema aportado por el usuario.
     main_y = routes['main']['y']
     # Se nombra el mapa y se explica su topología de forma accesible.
-    parts = [f'<svg class="metro-map" id="metro-map" data-main-y="{main_y}" viewBox="0 0 3900 {MAP_HEIGHT}" role="img" aria-labelledby="map-title map-description" xmlns="http://www.w3.org/2000/svg"><title id="map-title">Trayectoria con ramas cerradas y PR abiertos</title><desc id="map-description">Main es el eje de mi trayectoria: la formación oficial está sobre main y los demás hitos se sitúan en ramas conectadas. Las vías avanzan de izquierda a derecha con salidas y reincorporaciones progresivas. Las etapas concluidas hacen merge en su fecha; las activas continúan con una flecha y PR abierto. Industria y creatividad pueden reabrirse. Inteligencia artificial nace de desarrollo e informática, entre esa vía y main, con formación en filas separadas. Debajo se ofrece toda la trayectoria en texto.</desc>']
+    parts = [f'<svg class="metro-map" id="metro-map" data-main-y="{main_y}" viewBox="0 0 3900 {MAP_HEIGHT}" role="img" aria-labelledby="map-title map-description" xmlns="http://www.w3.org/2000/svg"><title id="map-title">Trayectoria con ramas cerradas y PR abiertos</title><desc id="map-description">Main es el eje de mi trayectoria: la formación oficial está sobre main y los demás hitos se sitúan en ramas conectadas. Las vías avanzan de izquierda a derecha con salidas y reincorporaciones progresivas. Las etapas concluidas hacen merge en su fecha; las activas continúan con una flecha y PR abierto. Industria y creatividad pueden reabrirse. Inteligencia artificial nace de desarrollo e informática; emprendimiento nace directamente de main y continúa actualmente. Debajo se ofrece toda la trayectoria en texto.</desc>']
     # Se mantienen guías de calendario para relacionar estaciones y cierres.
     for year in range(1995, 2027):
         # Se rotulan los lustros y el presente para no sobrecargar la lectura.
@@ -285,9 +285,9 @@ def hero_graph(data):
     # Se evita que las etapas de pocos meses formen agujas en el resumen.
     positions = overview_positions(data, routes)
     # Se reducen las posiciones para ofrecer una composición legible en la portada.
-    levels = {'main': 185, 'automocion': 225, 'creatividad': 140, 'industria': 280, 'web': 58, 'ia': 110}
+    levels = {'main': 185, 'automocion': 225, 'creatividad': 140, 'industria': 280, 'web': 58, 'ia': 110, 'emprendimiento': 308}
     # Se inicia una ilustración que explica el cierre y la continuidad de las ramas.
-    parts = ['<svg class="hero-map" viewBox="0 0 530 330" role="img" aria-labelledby="hero-graph-title" xmlns="http://www.w3.org/2000/svg"><title id="hero-graph-title">Las etapas terminadas se integran; desarrollo e IA continúan con PR abiertos</title><path d="M25 185 H505" stroke="#bac8c3" stroke-width="3"/><text x="25" y="174" fill="var(--muted)" font-family="Consolas,monospace" font-size="9">main · Mi trayectoria</text>']
+    parts = ['<svg class="hero-map" viewBox="0 0 530 360" role="img" aria-labelledby="hero-graph-title" xmlns="http://www.w3.org/2000/svg"><title id="hero-graph-title">Las etapas terminadas se integran; desarrollo e IA continúan con PR abiertos</title><path d="M25 185 H505" stroke="#bac8c3" stroke-width="3"/><text x="25" y="174" fill="var(--muted)" font-family="Consolas,monospace" font-size="9">main · Mi trayectoria</text>']
     # Se dibuja cada etapa con la misma relación de parentesco que el mapa.
     for route in routes.values():
         # Se omite main porque su eje ya está representado.
@@ -307,8 +307,8 @@ def hero_graph(data):
             # Se rotulan las etapas abiertas con un final de continuación explícito.
             if period['end'] is None:
                 # Se diferencia la rama abierta de cualquier merge de formación.
-                parts.append(f'<path d="M498 {levels[route["id"]]-5} L505 {levels[route["id"]]} L498 {levels[route["id"]]+5}" fill="none" stroke="{route["color"]}" stroke-width="2"/><text x="500" y="{levels[route["id"]]-12}" text-anchor="end" fill="{route["color"]}" font-size="9" font-family="Consolas,monospace">{("Desarrollo" if route["id"] == "web" else "IA")} · PR abierto</text>')
+                parts.append(f'<path d="M498 {levels[route["id"]]-5} L505 {levels[route["id"]]} L498 {levels[route["id"]]+5}" fill="none" stroke="{route["color"]}" stroke-width="2"/><text x="500" y="{levels[route["id"]]-12}" text-anchor="end" fill="{route["color"]}" font-size="9" font-family="Consolas,monospace">{({"web": "Desarrollo", "ia": "IA", "emprendimiento": "Emprendimiento"}[route["id"]])} · PR abierto</text>')
     # Se explica el diagrama con texto en lugar de depender únicamente del color.
-    parts.append('<text x="25" y="28" fill="var(--muted)" font-size="9" font-family="Consolas,monospace">1995 → HOY / ETAPAS QUE SE INTEGRAN, RAMAS QUE CONTINÚAN</text><text x="25" y="312" fill="var(--muted)" font-size="10">Sonido y diseño · Automoción · Industria · Desarrollo · IA</text></svg>')
+    parts.append('<text x="25" y="28" fill="var(--muted)" font-size="9" font-family="Consolas,monospace">1995 → HOY / ETAPAS QUE SE INTEGRAN, RAMAS QUE CONTINÚAN</text><text x="25" y="342" fill="var(--muted)" font-size="10">Sonido · Automoción · Industria · Desarrollo · IA · Emprendimiento</text></svg>')
     # Se devuelve la ilustración sin una convergencia artificial de todas las ramas.
     return ''.join(parts)

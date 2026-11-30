@@ -1,0 +1,147 @@
+{
+  "updated": "2026-11-30",
+  "products": [
+    {
+      "id": "statsfut",
+      "name": "StatsFut",
+      "period": "2024–actualidad",
+      "state": "En desarrollo",
+      "sector": "Tecnología deportiva e inteligencia artificial",
+      "description": "Ecosistema para recoger, procesar y analizar estadísticas de fútbol. Visión artificial para detectar y seguir jugadores y balón, con automatización progresiva de estadísticas deportivas.",
+      "stack": "Python, PHP, bases de datos, OpenCV, YOLO, IA y visión artificial",
+      "visibility": "Proyecto privado con potencial de comercialización.",
+      "goal": "Escuelas deportivas, clubes amateur y semiprofesionales y entidades deportivas."
+    },
+    {
+      "id": "mentiroso-del-futbol",
+      "name": "El Mentiroso del Fútbol",
+      "period": "2026–actualidad",
+      "state": "En desarrollo y pruebas",
+      "sector": "Entretenimiento digital y videojuegos",
+      "description": "Juego multijugador de conocimientos futbolísticos basado en pujas, estrategia, preguntas y desafíos. Modalidades presencial y online.",
+      "stack": "React, TypeScript, Vite, Supabase, Cloudflare y PWA",
+      "visibility": "Código privado; aplicación desplegada para pruebas.",
+      "goal": "Comercialización como plataforma de entretenimiento y posible expansión a otros deportes y cultura general."
+    },
+    {
+      "id": "diario-de-berrocalejo",
+      "name": "Diario de Berrocalejo",
+      "period": "2010–2019; 2026–actualidad",
+      "state": "Activo",
+      "sector": "Comunicación, información local y cultura",
+      "description": "Proyecto editorial digital independiente sobre actualidad, historia, cultura, patrimonio y acontecimientos de Berrocalejo (Cáceres).",
+      "stack": "WordPress; creación, diseño, gestión web, hosting y correo",
+      "visibility": "Proyecto editorial propio; dominio histórico sin verificación actual."
+    },
+    {
+      "id": "ilustracion-diseno-web",
+      "name": "Ilustración y Diseño Web",
+      "period": "2010–2025",
+      "state": "Finalizado",
+      "sector": "Servicios digitales y creativos",
+      "description": "Iniciativa propia de ilustración, diseño web, páginas corporativas, mantenimiento y gestión de servicios digitales.",
+      "stack": "WordPress; creación, diseño, gestión web, hosting y correo"
+    },
+    {
+      "id": "new-style-metal",
+      "name": "New Style Metal",
+      "period": "2010–2015",
+      "state": "Finalizado",
+      "sector": "Personalización de productos y comercio",
+      "description": "Iniciativa propia de productos personalizados en metal y textil, rotulación y regalos personalizados.",
+      "stack": "WordPress; creación, diseño, gestión web, hosting y correo"
+    },
+    {
+      "id": "new-style-clothing",
+      "name": "New Style Clothing",
+      "period": "2014–2015",
+      "state": "Finalizado",
+      "sector": "Moda y textil",
+      "description": "Creación y desarrollo de una marca de ropa propia."
+    },
+    {
+      "id": "diario-el-viso",
+      "name": "Diario de El Viso de San Juan",
+      "period": "2016–2018",
+      "state": "Proyecto histórico",
+      "sector": "Comunicación local",
+      "description": "Creación, diseño, gestión y mantenimiento de un periódico digital sobre El Viso de San Juan (Toledo).",
+      "stack": "WordPress, hosting y correo. Titularidad no especificada; no se atribuye como producto propio."
+    }
+  ],
+  "clients": [
+    {
+      "name": "JM Moldes",
+      "period": "2025–2026",
+      "state": "Mantenimiento",
+      "description": "Correduría de seguros. Gestión y mantenimiento web, hosting y correo; autoría original sin confirmar.",
+      "stack": "WordPress",
+      "url": "https://www.jmmoldes.com/"
+    },
+    {
+      "name": "Ahorro Construcción",
+      "period": "2022–2026",
+      "state": "Diseño y mantenimiento",
+      "description": "Creación y diseño de web corporativa para servicios a administradores de fincas, proyectos y obras; hosting y correo.",
+      "stack": "WordPress"
+    },
+    {
+      "name": "Lideratur",
+      "period": "2021–2026",
+      "state": "Mantenimiento",
+      "description": "Portal de formación para empleados y empresas. Gestión web, hosting y correo; autoría original sin confirmar.",
+      "stack": "WordPress"
+    },
+    {
+      "name": "Neumáticos Luis",
+      "period": "2015–2016",
+      "state": "Finalizado",
+      "description": "Creación y diseño de web corporativa de taller de neumáticos; gestión web, hosting y correo.",
+      "stack": "WordPress"
+    },
+    {
+      "name": "Elergis",
+      "period": "2022–2024",
+      "state": "Finalizado",
+      "description": "Creación y diseño de web corporativa para consultoría energética y fotovoltaica; gestión web, hosting y correo.",
+      "stack": "WordPress"
+    },
+    {
+      "name": "JASD",
+      "period": "2023–2026",
+      "state": "Diseño y mantenimiento",
+      "description": "Creación y diseño de portfolio de ilustración; gestión web, hosting y correo.",
+      "stack": "WordPress"
+    },
+    {
+      "name": "Bottas",
+      "period": "2021–2022",
+      "state": "Finalizado",
+      "description": "Creación y diseño de comercio electrónico de calzado; gestión de tienda, hosting y correo.",
+      "stack": "WordPress y WooCommerce"
+    }
+  ],
+  "software": [
+    {
+      "name": "Aplicación de gestión de salas de calderas",
+      "period": "2018–2020",
+      "state": "Finalizado; operatividad actual sin confirmar",
+      "description": "Aplicación web a medida para digitalizar y centralizar la gestión de salas de calderas. Cliente no publicado hasta confirmar autorización.",
+      "stack": "PHP y MySQL"
+    }
+  ],
+  "dj": {
+    "name": "DJ SaBaS",
+    "period": "2000–2025",
+    "state": "Actividad intermitente; última actividad registrada en 2025",
+    "items": [
+      "Fiestas municipales de Berrocalejo (Cáceres), 2000–2006.",
+      "Semifinalista del concurso amateur de DJ de la Comunidad de Madrid, centro comercial Opción (Getafe), 2001.",
+      "Pub en Navalmoral de la Mata (Cáceres), 2001–2002.",
+      "Pub El Burladero (Getafe), 2004.",
+      "Fiestas y eventos privados en Madrid, 2023–2025.",
+      "Fiesta de antiguos alumnos del Colegio Base de Alcobendas, más de 700 asistentes según el titular, 2025."
+    ]
+  },
+  "webStack": "WordPress, PHP, MySQL, HTML, CSS, JavaScript, The7, Divi, Elementor, Divi Builder, WPBakery Page Builder, WooCommerce, hosting, dominios y correo electrónico."
+}
