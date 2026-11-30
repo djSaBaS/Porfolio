@@ -23,9 +23,14 @@ jobs:
       contents: write
     steps:
       # Se fija una versión inmutable de la acción y no se conservan credenciales durante la construcción.
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
         with:
           persist-credentials: false
+      # Se instala únicamente la herramienta de verificación desde los repositorios oficiales de Ubuntu.
+      - name: Preparar herramientas PDF
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils
       # Se verifica la versión de Python del entorno.
       - name: Comprobar entorno
         run: |
