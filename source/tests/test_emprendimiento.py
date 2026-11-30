@@ -32,6 +32,8 @@ class EntrepreneurshipTests(unittest.TestCase):
         self.assertEqual(len({page[0] for page in pages}), len(pages))
         # Se exige un enlace verificado y ningún enlace a repositorios privados.
         self.assertIn('href="https://www.jmmoldes.com/"', pages[0][2])
+        # Se incluye el segundo dominio cuya actividad ha sido comprobada.
+        self.assertIn('href="https://jasd.es/"', pages[0][2])
         # Se protege la separación entre escaparate y código privado.
         self.assertNotIn('href="https://github.com/', pages[0][2])
         # Se verifica que el CV menciona los dos productos en desarrollo.

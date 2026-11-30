@@ -6,7 +6,7 @@ import re
 # Se mantiene una ruta pública estable para la tercera área.
 AREA = 'emprendimiento'
 # Se limita la navegación externa a destinos comprobados.
-VERIFIED_LINKS = {'https://www.jmmoldes.com/'}
+VERIFIED_LINKS = {'https://www.jmmoldes.com/', 'https://jasd.es/'}
 
 # Se devuelve navegación accesible e independiente de JavaScript.
 def area_navigation():

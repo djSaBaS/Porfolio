@@ -1,69 +1,84 @@
-# Se valida y regenera únicamente la rama de trabajo autorizada.
-name: Validar emprendimiento y generar documentos
-# Se evita ejecutar esta automatización desde PR externos.
+# Se comprueba la generación estática y los documentos sin permisos de escritura.
+name: Validar portfolio y currículums
+# Se ejecutan las pruebas al revisar cambios y en la rama de trabajo.
 on:
+  pull_request:
+    branches:
+      - main
   push:
     branches:
+      - main
       - feature/emprendimiento
-# Se limita el acceso predeterminado del flujo.
+# Se impide que código de una revisión modifique el repositorio.
 permissions:
   contents: read
-# Se evitan compilaciones simultáneas de la misma rama.
+# Se cancelan ejecuciones obsoletas de la misma revisión.
 concurrency:
-  group: emprendimiento
+  group: portfolio-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  build:
-    # Se impide ejecutar el trabajo fuera de la rama prevista.
-    if: github.ref == 'refs/heads/feature/emprendimiento'
+  validate:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    # Se habilita escritura exclusivamente para el commit de artefactos en esta rama.
-    permissions:
-      contents: write
     steps:
-      # Se fija una versión inmutable de la acción y no se conservan credenciales durante la construcción.
+      # Se utiliza una versión inmutable de la acción sin persistir credenciales.
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
         with:
           persist-credentials: false
-      # Se instala únicamente la herramienta de verificación desde los repositorios oficiales de Ubuntu.
+      # Se instala la herramienta PDF de los repositorios oficiales de Ubuntu.
       - name: Preparar herramientas PDF
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends poppler-utils
-      # Se verifica la versión de Python del entorno.
-      - name: Comprobar entorno
-        run: |
-          python3 --version
-          node --version
-          command -v google-chrome
-          command -v pdftotext
-      # Se ejecutan las pruebas existentes y las nuevas pruebas de regresión.
+      # Se ejecutan las pruebas unitarias, de geometría y de escape editorial.
       - name: Pruebas unitarias
         run: python3 -m unittest discover -s source/tests
-      # Se regeneran las páginas con el constructor ya existente.
+      # Se verifica que los archivos publicados corresponden a su fuente.
       - name: Construir y validar páginas
         run: |
           python3 tools/build_pages.py
           python3 tools/validate_pages.py
           node --check assets/app.js
           node --check assets/portrait.js
-      # Se generan los tres documentos y se comprueba su texto.
-      - name: Regenerar currículums
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=all)"
+      # Se comprueba el contenido de los PDF comprometidos y regenerados.
+      - name: Verificar currículums
         run: |
+          mkdir -p "${RUNNER_TEMP}/pdf-original" "${RUNNER_TEMP}/portfolio-preview"
+          for file in assets/cv*.pdf; do
+            pdftotext "$file" "${RUNNER_TEMP}/pdf-original/$(basename "$file").txt"
+          done
           python3 tools/build_cvs.py
           for file in assets/cv*.pdf; do
+            name="$(basename "$file")"
+            pdftotext "$file" "${RUNNER_TEMP}/portfolio-preview/$name.txt"
+            cmp "${RUNNER_TEMP}/pdf-original/$name.txt" "${RUNNER_TEMP}/portfolio-preview/$name.txt"
             pdfinfo "$file" | grep '^Pages:'
+            cp "$file" "${RUNNER_TEMP}/portfolio-preview/$name"
+            pdftoppm -f 1 -l 1 -r 120 -png "$file" "${RUNNER_TEMP}/portfolio-preview/$name"
           done
-      # Se suben exclusivamente artefactos previstos y solo si todas las comprobaciones anteriores pasan.
-      - name: Registrar artefactos en la rama
-        env:
-          GH_TOKEN: ${{ github.token }}
+      # Se obtienen capturas desde un servidor local, nunca contra producción.
+      - name: Capturas de revisión local
         run: |
-          git add -- index.html tech/index.html cv/index.html fuentes/index.html formacion/index.html privacidad/index.html sitemap.xml robots.txt 404.html rrhh about cursos projects casos emprendimiento assets/app.js assets/site.css assets/favicon.svg assets/cv-juan-antonio-sanchez-plaza-senior-php.pdf assets/cv-juan-antonio-sanchez-plaza.pdf assets/cv-completo-juan-antonio-sanchez-plaza.pdf
-          if git diff --cached --quiet; then
-            exit 0
-          fi
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Regenera páginas y CV de emprendimiento tras validación'
-          gh auth setup-git
-          git push origin HEAD:refs/heads/feature/emprendimiento
+          root="$(mktemp -d)"
+          ln -s "$GITHUB_WORKSPACE" "$root/Porfolio"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$root" >"${RUNNER_TEMP}/portfolio-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in 1 2 3 4 5; do
+            if curl --fail --silent http://127.0.0.1:8765/Porfolio/emprendimiento/ >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          google-chrome --headless --disable-gpu --disable-background-networking --window-size=1440,1000 --screenshot="${RUNNER_TEMP}/portfolio-preview/emprendimiento-escritorio.png" http://127.0.0.1:8765/Porfolio/emprendimiento/
+          google-chrome --headless --disable-gpu --disable-background-networking --window-size=390,844 --screenshot="${RUNNER_TEMP}/portfolio-preview/emprendimiento-movil.png" http://127.0.0.1:8765/Porfolio/emprendimiento/
+          google-chrome --headless --disable-gpu --disable-background-networking --window-size=1440,1000 --screenshot="${RUNNER_TEMP}/portfolio-preview/tech-escritorio.png" http://127.0.0.1:8765/Porfolio/tech/
+      # Se conservan temporalmente las pruebas visuales para revisión humana.
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: portfolio-preview
+          path: ${{ runner.temp }}/portfolio-preview/
+          retention-days: 7
+          if-no-files-found: error
