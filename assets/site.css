@@ -197,7 +197,6 @@ h2{font-size:clamp(29px,3.2vw,43px);font-weight:450;letter-spacing:-1.7px;line-h
 /* Se mantiene una acción de ampliación real en cada hito. */
 .event-open{font-size:10px;color:var(--accent);display:inline-flex;gap:16px;align-items:center}
 /* Se expone un texto corto para indicar periodos laborales simultáneos. */
-.overlap-note{display:block;font-size:9px;color:var(--branch,var(--accent));margin:6px 0}
 /* Se distinguen las referencias complementarias del contenido profesional. */
 .section-note{color:var(--muted);font-size:11px;max-width:870px;margin:26px 0 0}
 /* Se ofrece una salida de filtros sin dejar una pantalla vacía. */

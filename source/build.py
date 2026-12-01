@@ -40,12 +40,8 @@ def boundary(date, end=False):
     if date is None:
         # Se evita inferir que un empleo actual sigue abierto indefinidamente.
         return '2026-11'
-    # Se amplían los años únicamente para comprobar solapamientos de calendario.
+    # Se amplían los años únicamente para aplicar los filtros temporales.
     return date + ('-12' if end else '-01') if len(date) == 4 else date
-# Se identifican experiencias que coinciden en el calendario de cada hito.
-def concurrent(event):
-    # Se respetan los periodos, incluyendo actividades freelance simultáneas.
-    return [other for other in EVENTS if other['id'] != event['id'] and other['kind'] == 'work' and boundary(event['start']) <= boundary(other['end'], True) and boundary(other['start']) <= boundary(event['end'], True)]
 # Se prepara información detallada para un diálogo sin nuevas consultas de red.
 def event_detail(event):
     # Se diferencia estudio, trabajo y reconocimiento mediante su denominación explícita.
@@ -54,12 +50,6 @@ def event_detail(event):
     if event['hours'] is not None:
         # Se evita mostrar cero horas como duración de una formación.
         fields.append(('Duración', f"{event['hours']} horas"))
-    # Se añaden los solapamientos profesionales como contexto, sin sumar antigüedad.
-    overlaps = concurrent(event)
-    # Se muestran las actividades que coexistieron con este periodo.
-    if overlaps:
-        # Se aclara que la coincidencia se interpreta con la precisión temporal de las fuentes.
-        fields.append(('Coincidencias de calendario', '; '.join(f"{other['entity']} · {other['dates']}" for other in overlaps)))
     # Se incluye la procedencia sin afirmar autenticación independiente de títulos.
     if event['status']:
         # Se muestra únicamente información útil sobre la actividad o formación.
@@ -68,14 +58,12 @@ def event_detail(event):
     return f'<h2>{escape(event["title"])}</h2><dl class="dialog-detail">' + ''.join(f'<dt>{escape(label)}</dt><dd>{escape(value)}</dd>' for label, value in fields) + f'</dl>{tags(event["skills"])}<a class="text-link" href="{escape(event["source"])}" target="_blank" rel="noopener noreferrer">Más información ↗</a>'
 # Se crea una ficha cronológica reutilizada por ambos modos.
 def timeline_row(event):
-    # Se marca el solapamiento mediante una nota textual y no solo por color.
-    overlap = '<span class="overlap-note">Actividad simultánea con otras etapas ↔</span>' if event['kind'] == 'work' and concurrent(event) else ''
     # Se reserva el resumen extenso para los empleos de mayor contexto.
     summary = f'<p>{escape(event["summary"])}</p>' if event['kind'] in {'work', 'project'} else ''
     # Se añaden atributos de filtro con valores normalizados de la fuente común.
     attributes = f'data-event="{escape(event["id"])}" data-branch="{event["branch"]}" data-kind="{event["kind"]}" data-start="{event["start"]}" data-end="{boundary(event["end"], True)}" data-official="{str(event["official"]).lower()}"'
     # Se devuelve una estación con alternativa nativa de detalles cuando falta JavaScript.
-    return f'<!-- Se presenta el hito {escape(event["id"])} con datos contrastados. -->\n<article class="timeline-row {event["kind"]}" id="{event["id"]}" {attributes}><div class="timeline-card"><span class="event-kind">{escape(event["category"])}</span><div class="event-meta">{escape(event["dates"])}</div><h3>{escape(event["title"])}</h3><p>{escape(event["entity"])}</p>{summary}{overlap}<details class="event-details"><summary class="event-open">Ver ficha completa <span aria-hidden="true">↗</span></summary><div class="detail-source">{event_detail(event)}</div></details></div></article>'
+    return f'<!-- Se presenta el hito {escape(event["id"])} con datos contrastados. -->\n<article class="timeline-row {event["kind"]}" id="{event["id"]}" {attributes}><div class="timeline-card"><span class="event-kind">{escape(event["category"])}</span><div class="event-meta">{escape(event["dates"])}</div><h3>{escape(event["title"])}</h3><p>{escape(event["entity"])}</p>{summary}<details class="event-details"><summary class="event-open">Ver ficha completa <span aria-hidden="true">↗</span></summary><div class="detail-source">{event_detail(event)}</div></details></div></article>'
 # Se genera una lista de estudios con metadatos consistentes para sus filtros locales.
 def education_row(event):
     # Se distingue el carácter de la formación de su denominación comercial.

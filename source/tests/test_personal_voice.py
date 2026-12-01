@@ -41,3 +41,12 @@ class PersonalVoiceTests(unittest.TestCase):
         trajectory = (ROOT / 'src/sections/trajectory.html').read_text(encoding='utf-8')
         # Se conserva un enlace interno accesible sin JavaScript.
         self.assertIn('href="/emprendimiento/"', trajectory)
+
+    # Se evita mostrar comparaciones de fechas entre actividades distintas.
+    def test_no_calendar_overlap_notes(self):
+        # Se comprueba el generador de fichas y la plantilla de trayectoria.
+        for path in ('build.py', 'src/sections/trajectory.html'):
+            # Se lee cada fuente que construye el contenido visible.
+            source = (ROOT / path).read_text(encoding='utf-8')
+            # Se exige que no se incorporen anotaciones editoriales de coincidencia.
+            self.assertNotRegex(source, r'Coincidencias de calendario|Actividad simultánea con otras etapas|Los periodos pueden solaparse')
