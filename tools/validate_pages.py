@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGES = ['index.html', 'rrhh/index.html', 'tech/index.html', 'cv/index.html', 'privacidad/index.html', 'fuentes/index.html']
 # Se añaden los casos actuales sin duplicar su catálogo.
 PAGES += ['casos/' + case['id'] + '/index.html' for case in json.loads((ROOT / 'source/src/presentation.json').read_text(encoding='utf-8'))['cases']]
+# Se incluyen la portada de emprendimiento y todas sus fichas individuales.
+PAGES += ['emprendimiento/index.html'] + ['emprendimiento/' + item['id'] + '/index.html' for item in json.loads((ROOT / 'source/src/emprendimiento.json').read_text(encoding='utf-8'))['products']]
 # Se acumulan errores de todos los documentos antes de emitir el resultado.
 errors = []
 # Se reúnen enlaces y recursos que realmente aparecen en los atributos del documento.

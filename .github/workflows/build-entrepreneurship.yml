@@ -1,0 +1,84 @@
+# Se comprueba la generación estática y los documentos sin permisos de escritura.
+name: Validar portfolio y currículums
+# Se ejecutan las pruebas al revisar cambios y en la rama de trabajo.
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+      - feature/emprendimiento
+# Se impide que código de una revisión modifique el repositorio.
+permissions:
+  contents: read
+# Se cancelan ejecuciones obsoletas de la misma revisión.
+concurrency:
+  group: portfolio-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # Se utiliza una versión inmutable de la acción sin persistir credenciales.
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      # Se instala la herramienta PDF de los repositorios oficiales de Ubuntu.
+      - name: Preparar herramientas PDF
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils
+      # Se ejecutan las pruebas unitarias, de geometría y de escape editorial.
+      - name: Pruebas unitarias
+        run: python3 -m unittest discover -s source/tests
+      # Se verifica que los archivos publicados corresponden a su fuente.
+      - name: Construir y validar páginas
+        run: |
+          python3 tools/build_pages.py
+          python3 tools/validate_pages.py
+          node --check assets/app.js
+          node --check assets/portrait.js
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=all)"
+      # Se comprueba el contenido de los PDF comprometidos y regenerados.
+      - name: Verificar currículums
+        run: |
+          mkdir -p "${RUNNER_TEMP}/pdf-original" "${RUNNER_TEMP}/portfolio-preview"
+          for file in assets/cv*.pdf; do
+            pdftotext "$file" "${RUNNER_TEMP}/pdf-original/$(basename "$file").txt"
+          done
+          python3 tools/build_cvs.py
+          for file in assets/cv*.pdf; do
+            name="$(basename "$file")"
+            pdftotext "$file" "${RUNNER_TEMP}/portfolio-preview/$name.txt"
+            cmp "${RUNNER_TEMP}/pdf-original/$name.txt" "${RUNNER_TEMP}/portfolio-preview/$name.txt"
+            pdfinfo "$file" | grep '^Pages:'
+            cp "$file" "${RUNNER_TEMP}/portfolio-preview/$name"
+            pdftoppm -f 1 -l 1 -r 120 -png "$file" "${RUNNER_TEMP}/portfolio-preview/$name"
+          done
+      # Se obtienen capturas desde un servidor local, nunca contra producción.
+      - name: Capturas de revisión local
+        run: |
+          root="$(mktemp -d)"
+          ln -s "$GITHUB_WORKSPACE" "$root/Porfolio"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$root" >"${RUNNER_TEMP}/portfolio-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in 1 2 3 4 5; do
+            if curl --fail --silent http://127.0.0.1:8765/Porfolio/emprendimiento/ >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          google-chrome --headless --disable-gpu --disable-background-networking --window-size=1440,1000 --screenshot="${RUNNER_TEMP}/portfolio-preview/emprendimiento-escritorio.png" http://127.0.0.1:8765/Porfolio/emprendimiento/
+          google-chrome --headless --disable-gpu --disable-background-networking --window-size=390,844 --screenshot="${RUNNER_TEMP}/portfolio-preview/emprendimiento-movil.png" http://127.0.0.1:8765/Porfolio/emprendimiento/
+          google-chrome --headless --disable-gpu --disable-background-networking --window-size=1440,1000 --screenshot="${RUNNER_TEMP}/portfolio-preview/tech-escritorio.png" http://127.0.0.1:8765/Porfolio/tech/
+      # Se conservan temporalmente las pruebas visuales para revisión humana.
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: portfolio-preview
+          path: ${{ runner.temp }}/portfolio-preview/
+          retention-days: 7
+          if-no-files-found: error

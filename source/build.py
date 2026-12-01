@@ -8,6 +8,8 @@ from graph import metro_graph, hero_graph, graph_legend
 from pathlib import Path
 # Se generan casos y resúmenes desde datos editoriales escapados.
 from presentation import cases_section, contribution_section, education_selection, case_body, case_path
+# Se compone la tercera área desde un catálogo editorial independiente.
+from emprendimiento import entrepreneurship_pages, entrepreneurship_cv
 # Se fija la raíz de esta implementación independiente.
 ROOT = Path(__file__).resolve().parent
 # Se determina el directorio que Sites servirá de forma estática.
@@ -16,6 +18,8 @@ DIST = ROOT / 'dist'
 DATA = json.loads((ROOT / 'src/career.json').read_text(encoding='utf-8'))
 # Se carga contenido editorial autorizado para las dos audiencias.
 PRESENTATION = json.loads((ROOT / 'src/presentation.json').read_text(encoding='utf-8'))
+# Se leen los proyectos independientes sin consultar sistemas privados.
+ENTREPRENEURSHIP = json.loads((ROOT / 'src/emprendimiento.json').read_text(encoding='utf-8'))
 # Se conserva el origen devuelto por el registro real de Sites.
 ORIGIN = 'https://juan-antonio-sanchez-plaza-trayectoria.woodywood1.chatgpt.site'
 # Se indexan las ramas para evitar búsquedas y definiciones duplicadas.
@@ -65,7 +69,7 @@ def timeline_row(event):
     # Se marca el solapamiento mediante una nota textual y no solo por color.
     overlap = '<span class="overlap-note">Actividad simultánea con otras etapas ↔</span>' if event['kind'] == 'work' and concurrent(event) else ''
     # Se reserva el resumen extenso para los empleos de mayor contexto.
-    summary = f'<p>{escape(event["summary"])}</p>' if event['kind'] == 'work' else ''
+    summary = f'<p>{escape(event["summary"])}</p>' if event['kind'] in {'work', 'project'} else ''
     # Se añaden atributos de filtro con valores normalizados de la fuente común.
     attributes = f'data-event="{escape(event["id"])}" data-branch="{event["branch"]}" data-kind="{event["kind"]}" data-start="{event["start"]}" data-end="{boundary(event["end"], True)}" data-official="{str(event["official"]).lower()}"'
     # Se devuelve una estación con alternativa nativa de detalles cuando falta JavaScript.
@@ -99,7 +103,7 @@ def build_page(mode):
     # Se estructura el perfil real con enlaces a sus dos cuentas públicas.
     person = {'@type': 'Person', '@id': ORIGIN + '/#person', 'name': DATA['profile']['name'], 'alternateName': ['Sabas', 'djSaBaS'], 'jobTitle': DATA['profile']['role'], 'description': 'Desarrollador web sénior con más de 10 años de experiencia en aplicaciones corporativas PHP, mantenimiento evolutivo y automatización Python.', 'url': ORIGIN + '/', 'sameAs': [DATA['profile']['github'], DATA['profile']['linkedin']], 'knowsAbout': ['Desarrollo sénior PHP', 'MySQL y MariaDB', 'JavaScript', 'Desarrollo Full Stack', 'Automatización de procesos con Python', 'WordPress']}
     # Se describe cada página de perfil sin utilizar propiedades de ofertas laborales.
-    schema = {'@context': 'https://schema.org', '@type': 'ProfilePage', 'url': canonical, 'dateModified': '2026-11-23', 'mainEntity': person}
+    schema = {'@context': 'https://schema.org', '@type': 'ProfilePage', 'url': canonical, 'dateModified': '2026-11-30', 'mainEntity': person}
     # Se usa un título inequívoco y específico para cada audiencia.
     title = 'Juan Antonio Sánchez Plaza · Sabas | ' + ('Desarrollo PHP, Python y proyectos técnicos' if mode == 'tech' else 'Desarrollador sénior PHP / Full Stack · CV y portfolio')
     # Se mantiene la descripción limitada a especialidades respaldadas por las fuentes.
@@ -170,6 +174,12 @@ def document_page(title, body, path, description=None):
 for audience in ['hr', 'tech']:
     # Se construye una ruta única y canónica para cada modo.
     build_page(audience)
+# Se crean la tercera área y sus fichas indexables con el mismo generador.
+entrepreneur_pages = entrepreneurship_pages(ENTREPRENEURSHIP)
+# Se publica cada documento en una ruta determinada por el catálogo validado.
+for path, title, body, description in entrepreneur_pages:
+    # Se reutilizan metadatos y estilos locales.
+    document_page(title, body, path, description)
 # Se generan casos enlazables con estado y fuentes explícitos.
 for case in PRESENTATION['cases']:
     # Se valida la ruta antes de crear el documento de cada caso.
@@ -185,7 +195,7 @@ cv_body = ('<p><strong>DESARROLLADOR WEB SÉNIOR PHP / FULL STACK</strong> · Ma
            '<p><a href="mailto:juanantoniosanchezplaza@hotmail.com">juanantoniosanchezplaza@hotmail.com</a> · '
            '<a href="https://www.linkedin.com/in/juanantoniosanchezplaza/">LinkedIn</a> · '
            '<a href="https://github.com/djSaBaS">GitHub</a></p>'
-           '<p><a class="button primary" href="/assets/cv-juan-antonio-sanchez-plaza-senior-php.pdf" download>Descargar CV sénior PHP en PDF (2 páginas)</a></p>'
+           '<p><a class="button primary" href="/assets/cv-juan-antonio-sanchez-plaza-senior-php.pdf" download>Descargar CV sénior PHP en PDF</a></p>'
            '<h2>Perfil profesional</h2><p>Desarrollador web sénior con más de 10 años de experiencia en aplicaciones corporativas. '
            'Especializado en PHP, MySQL/MariaDB, JavaScript y automatización con Python. '
            'Experiencia en 8 aplicaciones desarrolladas o mantenidas, con responsabilidad directa de análisis, decisiones técnicas, '
@@ -205,7 +215,7 @@ for event in sorted([item for item in EVENTS if item['id'] in current_roles], ke
 # Se destaca la mejora cuantificada que sustituye una conciliación manual de nóminas.
 cv_body += '<h2>Proyectos y resultados</h2><h3>Cuadre de nóminas CAM–Épsilon | Python</h3><p>Cruce automático del documento de la Comunidad de Madrid con los importes de nóminas obtenidos de Épsilon. Discrepancias destacadas mediante colores y comentarios en celdas. Ahorro estimado de 8–10 horas de revisión por centro al mes.</p>'
 # Se mantiene el estado real de una migración técnica aún en implantación.
-cv_body += '<h3>Prometeo / Hermes | PHP · MySQL/MariaDB</h3><p>Desarrollo, mantenimiento y evolución de aplicaciones educativas. Migración de PHP 7.2 a PHP 8.4 en implantación, junto con mejoras de aplicaciones propias y existentes. Código corporativo privado.</p>'
+cv_body += '<h3>Aplicaciones internas de la empresa | PHP · MySQL/MariaDB</h3><p>Desarrollo, mantenimiento y evolución de aplicaciones educativas. Migración de PHP 7.2 a PHP 8.4 en implantación, junto con mejoras de aplicaciones propias y existentes. Código corporativo privado.</p>'
 # Se facilita el acceso a evidencias técnicas que sí pueden revisarse públicamente.
 cv_body += '<h2>Código público</h2>' + ''.join(f'<article class="cv-entry"><h3>{escape(project["title"])}</h3><p>{escape(project["summary"])}</p><a href="{escape(project["url"])}">{escape(project["url"])}</a></article>' for project in DATA['projects'] if project['repo'] in {'CF7-Limitador-de-Opciones', 'OCR-para-PDF'})
 # Se selecciona formación comprobada y relevante para la candidatura principal.
@@ -218,18 +228,20 @@ for event in sorted([item for item in EVENTS if item['id'] in selected_training]
     cv_body += f'<article class="cv-entry"><h3>{escape(event["title"])}</h3><p>{escape(event["entity"])} | {escape(event["dates"])} | {escape(event["category"])}</p></article>'
 # Se explica dónde consultar la trayectoria anterior sin mezclarla en el CV sénior.
 cv_body += '<p>Trayectoria profesional y formación histórica completas en <a href="/?view=hr#trayectoria">el portfolio interactivo</a>.</p>'
+# Se añade un resumen profesional de las iniciativas independientes.
+cv_body += entrepreneurship_cv(ENTREPRENEURSHIP)
 # Se escribe el CV clásico en una ruta limpia independiente.
 document_page('Juan Antonio Sánchez Plaza', cv_body, 'cv', 'CV de Juan Antonio Sánchez Plaza, desarrollador web sénior PHP / Full Stack: experiencia, automatización Python y proyectos corporativos.')
 # Se publica una explicación de privacidad ajustada al funcionamiento real de la página.
 document_page('Privacidad', '<p>Este sitio presenta el currículum profesional de Juan Antonio Sánchez Plaza.</p><h2>Datos y preferencias</h2><p>No hay formularios de recogida de datos, analítica, publicidad ni cookies de seguimiento añadidas por este sitio. Las preferencias de tema y vista se guardan en el almacenamiento local de tu navegador y pueden eliminarse desde sus ajustes.</p><h2>Contacto</h2><p>El enlace de correo abre tu aplicación de email. Los mensajes se envían únicamente cuando decides hacerlo desde esa aplicación. LinkedIn y GitHub aplican sus propias políticas de privacidad.</p><h2>Alojamiento</h2><p>El portfolio público se aloja en GitHub Pages, que puede procesar datos técnicos de acceso necesarios para prestar el servicio conforme a sus condiciones.</p><h2>Consulta</h2><p>Para consultas relacionadas con el contenido, escribe a <a href="mailto:juanantoniosanchezplaza@hotmail.com">juanantoniosanchezplaza@hotmail.com</a>.</p>', 'privacidad')
 # Se documentan las fuentes sin divulgar el texto privado completo aportado por el usuario.
-document_page('Fuentes y criterios de contenido', '<p>Contenido revisado el 23 de noviembre de 2026 a partir del perfil de LinkedIn, aclaraciones profesionales facilitadas por su titular y repositorios públicos de GitHub.</p><p><a class="text-link" href="https://www.linkedin.com/in/juanantoniosanchezplaza/">Perfil de LinkedIn</a><br><a class="text-link" href="https://github.com/djSaBaS/Porfolio">Repositorio del portfolio</a><br><a class="text-link" href="https://github.com/djSaBaS">Repositorios públicos</a></p><h2>Criterios</h2><p>Se han eliminado datos de ejemplo y entradas repetidas. La formación privada, los cursos y las acreditaciones históricas se distinguen de los títulos oficiales. La formación DP-900 no se presenta como examen de certificación superado. Los badges de Python no equivalen a certificaciones PCEP o PCAP.</p><p>Los certificados profesionales de octubre de 2023 se representan por su fecha de expedición, no como cursos realizados íntegramente en un mes. Sus horas incluyen el total indicado en el perfil.</p><p>Para el curso de bases de datos de 2020 existen meses contradictorios entre la ficha y el texto de diploma: se conserva únicamente el año. La coincidencia de periodos no implica dedicación exclusiva ni continuidad contractual entre actividades diferentes.</p><h2>Confidencialidad</h2><p>El titular autoriza describir Prometeo/Hermes y utilidades corporativas sin enlazar sus repositorios privados. Se omiten código interno, datos de alumnado o personal y documentos privados. Los indicadores de aplicaciones, centros, usuarios y horas ahorradas son estimaciones o cifras proporcionadas por el titular; no constituyen una auditoría independiente. El análisis de tutorías se identifica como beta con validación pendiente. Los repositorios enlazados fueron comprobados como públicos el 4 de noviembre de 2026.</p><p>La información curricular se contrasta con los datos aportados por el titular. Este sitio no constituye una validación independiente de diplomas por sus entidades emisoras.</p>', 'fuentes')
+document_page('Fuentes y criterios de contenido', '<p>Contenido revisado el 23 de noviembre de 2026 a partir del perfil de LinkedIn, aclaraciones profesionales facilitadas por su titular y repositorios públicos de GitHub.</p><p><a class="text-link" href="https://www.linkedin.com/in/juanantoniosanchezplaza/">Perfil de LinkedIn</a><br><a class="text-link" href="https://github.com/djSaBaS/Porfolio">Repositorio del portfolio</a><br><a class="text-link" href="https://github.com/djSaBaS">Repositorios públicos</a></p><h2>Criterios</h2><p>Se han eliminado datos de ejemplo y entradas repetidas. La formación privada, los cursos y las acreditaciones históricas se distinguen de los títulos oficiales. La formación DP-900 no se presenta como examen de certificación superado. Los badges de Python no equivalen a certificaciones PCEP o PCAP.</p><p>Los certificados profesionales de octubre de 2023 se representan por su fecha de expedición, no como cursos realizados íntegramente en un mes. Sus horas incluyen el total indicado en el perfil.</p><p>Para el curso de bases de datos de 2020 existen meses contradictorios entre la ficha y el texto de diploma: se conserva únicamente el año. La coincidencia de periodos no implica dedicación exclusiva ni continuidad contractual entre actividades diferentes.</p><h2>Confidencialidad</h2><p>El titular autoriza describir las aplicaciones internas de la empresa y utilidades corporativas sin enlazar sus repositorios privados. Se omiten código interno, datos de alumnado o personal y documentos privados. Los indicadores de aplicaciones, centros, usuarios y horas ahorradas son estimaciones o cifras proporcionadas por el titular; no constituyen una auditoría independiente. El análisis de tutorías se identifica como beta con validación pendiente. Los repositorios enlazados fueron comprobados como públicos el 4 de noviembre de 2026.</p><p>La información curricular se contrasta con los datos aportados por el titular. Este sitio no constituye una validación independiente de diplomas por sus entidades emisoras.</p>', 'fuentes')
 # Se proporciona una página de error útil para rutas inexistentes.
 (DIST / '404.html').write_text('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Página no encontrada · Sabas</title><link rel="stylesheet" href="/assets/site.css"></head><body><main class="document-page"><h1>Esta estación no existe.</h1><p>Puedes volver al recorrido principal.</p><a class="button primary" href="/">Volver al currículum</a></main></body></html>', encoding='utf-8', newline='\r\n')
 # Se publica un sitemap con las rutas canónicas realmente generadas.
-paths = ['', 'tech/', 'formacion/', 'cv/', 'privacidad/', 'fuentes/'] + [case_path(case).lstrip('/') for case in PRESENTATION['cases']]
+paths = ['', 'tech/', 'formacion/', 'cv/', 'privacidad/', 'fuentes/'] + [case_path(case).lstrip('/') for case in PRESENTATION['cases']] + [page[0] + '/' for page in entrepreneur_pages]
 # Se permite que los buscadores descubran páginas sin interpretar JavaScript.
-(DIST / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{ORIGIN}/{path}</loc><lastmod>2026-11-23</lastmod></url>' for path in paths) + '</urlset>\n', encoding='utf-8', newline='\r\n')
+(DIST / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{ORIGIN}/{path}</loc><lastmod>2026-11-30</lastmod></url>' for path in paths) + '</urlset>\n', encoding='utf-8', newline='\r\n')
 # Se declara la ubicación de sitemap sin bloquear el contenido profesional.
 (DIST / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {ORIGIN}/sitemap.xml\n', encoding='utf-8', newline='\r\n')
 # Se crea un favicon vectorial propio con una bifurcación conceptual.
