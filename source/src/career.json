@@ -98,7 +98,7 @@
       "branch": "ia",
       "official": false,
       "category": "Credencial de curso",
-      "summary": "Me formé en Python Essentials 2 a través de Cisco Networking Academy.",
+      "summary": "Completé Python Essentials 2 en Cisco Networking Academy para seguir ampliando mis conocimientos de programación en Python.",
       "skills": [
         "python",
         "lógica de programación",
@@ -122,7 +122,7 @@
       "branch": "ia",
       "official": false,
       "category": "Credencial de curso",
-      "summary": "Me formé en Python Essentials 1 a través de Cisco Networking Academy.",
+      "summary": "Completé Python Essentials 1 en Cisco Networking Academy.",
       "skills": [
         "python",
         "lógica de programación",
@@ -146,7 +146,7 @@
       "branch": "ia",
       "official": false,
       "category": "curso",
-      "summary": "Me formé en ChatGPT e inteligencia artificial (IFCT0049) a través de ADR Formación.",
+      "summary": "Realicé formación en ChatGPT e inteligencia artificial (IFCT0049) con ADR Formación.",
       "skills": [
         "inteligencia artificial",
         "chatgpt",
@@ -193,7 +193,7 @@
       "branch": "sistemas",
       "official": false,
       "category": "curso",
-      "summary": "Me formé en Digitalización Aplicada al Sector Productivo a través de CEPYME.",
+      "summary": "Realicé el curso de Digitalización Aplicada al Sector Productivo de CEPYME.",
       "skills": [
         "herramientas digitales",
         "productividad empresarial",
@@ -214,7 +214,7 @@
       "branch": "web",
       "official": false,
       "category": "Máster privado",
-      "summary": "Me formé en Master Full Stack Developer a través de INESEM.",
+      "summary": "Cursé el máster privado Master Full Stack Developer en INESEM.",
       "skills": [
         "git",
         "html",
@@ -244,7 +244,7 @@
       "branch": "web",
       "official": true,
       "category": "certificado de profesionalidad",
-      "summary": "Me formé en Desarrollo de Aplicaciones con Tecnologías Web a través de Comunidad de Madrid.",
+      "summary": "Obtuve el certificado de profesionalidad de Desarrollo de Aplicaciones con Tecnologías Web de la Comunidad de Madrid.",
       "skills": [
         "desarrollo web",
         "html",
@@ -270,7 +270,7 @@
       "branch": "web",
       "official": true,
       "category": "certificado de profesionalidad",
-      "summary": "Me formé en Programación con Lenguajes Orientados a Objetos y Bases de Datos Relacionales a través de Comunidad de Madrid.",
+      "summary": "Obtuve el certificado de profesionalidad de Programación con Lenguajes Orientados a Objetos y Bases de Datos Relacionales de la Comunidad de Madrid.",
       "skills": [
         "programación orientada a objetos",
         "poo",
@@ -294,7 +294,7 @@
       "branch": "web",
       "official": true,
       "category": "certificado de profesionalidad",
-      "summary": "Me formé en Programación en Lenguajes Estructurados de Aplicaciones de Gestión a través de Comunidad de Madrid.",
+      "summary": "Obtuve el certificado de profesionalidad de Programación en Lenguajes Estructurados de Aplicaciones de Gestión de la Comunidad de Madrid.",
       "skills": [
         "programación estructurada",
         "aplicaciones de gestión",
@@ -318,7 +318,7 @@
       "branch": "sistemas",
       "official": true,
       "category": "certificado de profesionalidad",
-      "summary": "Me formé en Administración de Servicios de Internet a través de Comunidad de Madrid.",
+      "summary": "Obtuve el certificado de profesionalidad de Administración de Servicios de Internet de la Comunidad de Madrid.",
       "skills": [
         "administración de servicios de internet",
         "webmaster",
@@ -365,7 +365,7 @@
       "branch": "web",
       "official": false,
       "category": "curso",
-      "summary": "Me formé en Programación PHP Orientado a Objetos a través de Iniciativas Empresariales.",
+      "summary": "Amplié mi formación en programación PHP orientada a objetos con Iniciativas Empresariales.",
       "skills": [
         "php",
         "poo",
@@ -390,7 +390,7 @@
       "branch": "sistemas",
       "official": false,
       "category": "Curso de preparación",
-      "summary": "Me formé en Curso DP-900 · Microsoft Azure Data Fundamentals a través de PUE.",
+      "summary": "Realicé el curso de preparación DP-900 de Microsoft Azure Data Fundamentals en PUE.",
       "skills": [
         "azure",
         "cloud computing",
@@ -413,7 +413,7 @@
       "branch": "web",
       "official": false,
       "category": "curso",
-      "summary": "Me formé en Programación en PHP Avanzada a través de ADR Formación.",
+      "summary": "Profundicé en programación PHP avanzada con ADR Formación.",
       "skills": [
         "php avanzado",
         "tratamiento de imágenes",
@@ -437,7 +437,7 @@
       "branch": "sistemas",
       "official": false,
       "category": "certificación",
-      "summary": "Me formé en Certified Microsoft Innovative Educator a través de Microsoft.",
+      "summary": "Obtuve el reconocimiento Certified Microsoft Innovative Educator de Microsoft.",
       "skills": [
         "microsoft teams",
         "windows device apps and management",
@@ -458,7 +458,7 @@
       "branch": "web",
       "official": false,
       "category": "curso",
-      "summary": "Me formé en Diseño de Bases de Datos Relacionales a través de CIFE · Ayuntamiento de Fuenlabrada.",
+      "summary": "Me formé en diseño de bases de datos relacionales en el CIFE del Ayuntamiento de Fuenlabrada.",
       "skills": [
         "diseño de bases de datos",
         "modelado conceptual",
@@ -480,7 +480,7 @@
       "branch": "sistemas",
       "official": false,
       "category": "curso",
-      "summary": "Me formé en Cloud Computing a través de EOI · Google Actívate.",
+      "summary": "Realicé formación en cloud computing a través de EOI y Google Actívate.",
       "skills": [
         "cloud computing",
         "infraestructura en la nube",
@@ -529,7 +529,7 @@
       "branch": "web",
       "official": false,
       "category": "Curso",
-      "summary": "Me formé en BBDD MySQL · Desarrollador experto a través de CF-TIC · Getafe.",
+      "summary": "Amplié mis conocimientos de MySQL con el curso de desarrollador experto de CF-TIC en Getafe.",
       "skills": [
         "bases de datos",
         "oracle",
@@ -580,7 +580,7 @@
       "branch": "sistemas",
       "official": false,
       "category": "curso",
-      "summary": "Me formé en 10 Pasos de Ciberseguridad a través de Aula Conect@.",
+      "summary": "Realicé el curso 10 Pasos de Ciberseguridad de Aula Conect@.",
       "skills": [
         "ciberseguridad",
         "buenas prácticas de seguridad",
@@ -628,7 +628,7 @@
       "branch": "industria",
       "official": false,
       "category": "curso",
-      "summary": "Me formé en Prevención de Riesgos Laborales a través de CEFORA.",
+      "summary": "Realicé formación básica en prevención de riesgos laborales en CEFORA.",
       "skills": [
         "prevención de riesgos laborales",
         "seguridad laboral",
@@ -698,7 +698,7 @@
       "branch": "web",
       "official": false,
       "category": "curso",
-      "summary": "Me formé en Curso Práctico Experto en JavaScript a través de Euroinnova.",
+      "summary": "Amplié mis conocimientos de JavaScript con un curso práctico de Euroinnova.",
       "skills": [
         "javascript",
         "programación web",
@@ -720,7 +720,7 @@
       "branch": "web",
       "official": false,
       "category": "curso",
-      "summary": "Me formé en Curso Práctico Desarrollo de Aplicaciones Móviles a través de Euroinnova.",
+      "summary": "Me formé en desarrollo de aplicaciones móviles con Euroinnova.",
       "skills": [
         "desarrollo móvil",
         "diseño de interfaz móvil"
@@ -740,7 +740,7 @@
       "branch": "creatividad",
       "official": false,
       "category": "curso",
-      "summary": "Me formé en Técnico Profesional en Diseño con Adobe Illustrator CS4 a través de Euroinnova.",
+      "summary": "Aprendí diseño con Adobe Illustrator CS4 a través de un curso de Euroinnova.",
       "skills": [
         "diseño gráfico",
         "ilustración vectorial",
@@ -807,7 +807,7 @@
       "branch": "industria",
       "official": false,
       "category": "curso",
-      "summary": "Me formé en Segundo Ciclo PRL Albañilería a través de IPR · Interterritorial de Prevención de Riesgos.",
+      "summary": "Realicé la formación específica de segundo ciclo de prevención de riesgos laborales en albañilería con IPR.",
       "skills": [
         "prl albañilería",
         "seguridad en obra",
@@ -828,7 +828,7 @@
       "branch": "industria",
       "official": false,
       "category": "curso",
-      "summary": "Me formé en Segundo Ciclo PRL Tronco Común Oficios a través de IPR · Interterritorial de Prevención de Riesgos.",
+      "summary": "Realicé la formación de tronco común de segundo ciclo de prevención de riesgos laborales para oficios con IPR.",
       "skills": [
         "prl construcción",
         "seguridad en oficios",
@@ -871,7 +871,7 @@
       "branch": "creatividad",
       "official": false,
       "category": "curso",
-      "summary": "Me formé en Operador Técnico de Sonido a través de CEV.",
+      "summary": "Me formé como operador técnico de sonido en CEV.",
       "skills": [
         "operación de mesas de mezcla",
         "sonorización",
@@ -893,7 +893,7 @@
       "branch": "creatividad",
       "official": false,
       "category": "curso",
-      "summary": "Me formé en Grabación de Música en Estudio a través de CEV.",
+      "summary": "Estudié grabación de música en estudio en CEV.",
       "skills": [
         "producción musical",
         "técnicas de grabación",
@@ -915,7 +915,7 @@
       "branch": "automocion",
       "official": true,
       "category": "formación profesional",
-      "summary": "Me formé en Técnico de Carrocería a través de IES Gaspar Melchor de Jovellanos.",
+      "summary": "Obtuve el título de Técnico de Carrocería en el IES Gaspar Melchor de Jovellanos.",
       "skills": [
         "chapa",
         "pintura",
@@ -937,7 +937,7 @@
       "branch": "automocion",
       "official": false,
       "category": "curso",
-      "summary": "Me formé en Mecánica, electricidad y electrónica aplicada al automóvil a través de Instituto para la Formación de la Comunidad de Madrid.",
+      "summary": "Estudié mecánica, electricidad y electrónica aplicada al automóvil en el Instituto para la Formación de la Comunidad de Madrid.",
       "skills": [
         "mecánica de vehículos",
         "mantenimiento preventivo",
@@ -959,7 +959,7 @@
       "branch": "main",
       "official": true,
       "category": "titulación académica",
-      "summary": "Me formé en Graduado en Educación Secundaria a través de IES Victoria Kent.",
+      "summary": "Obtuve el título de Graduado en Educación Secundaria en el IES Victoria Kent.",
       "skills": [],
       "hours": null,
       "status": "",
