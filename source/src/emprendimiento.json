@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "products": [
     {
       "id": "statsfut",
@@ -7,10 +7,10 @@
       "period": "2024–actualidad",
       "state": "En desarrollo",
       "sector": "Tecnología deportiva e inteligencia artificial",
-      "description": "Ecosistema para recoger, procesar y analizar estadísticas de fútbol. Visión artificial para detectar y seguir jugadores y balón, con automatización progresiva de estadísticas deportivas.",
+      "description": "Desde 2024 trabajo en un ecosistema para recoger, procesar y analizar estadísticas de fútbol. Estoy desarrollando sistemas de visión artificial para detectar y seguir jugadores y balón y automatizar la recogida de estadísticas.",
       "stack": "Python, PHP, bases de datos, OpenCV, YOLO, IA y visión artificial",
-      "visibility": "Proyecto privado con potencial de comercialización.",
-      "goal": "Escuelas deportivas, clubes amateur y semiprofesionales y entidades deportivas."
+      "visibility": "Mantengo el código privado mientras desarrollo el producto.",
+      "goal": "Quiero ofrecer una solución accesible a escuelas deportivas, clubes amateur y semiprofesionales y entidades deportivas."
     },
     {
       "id": "mentiroso-del-futbol",
@@ -18,10 +18,10 @@
       "period": "2026–actualidad",
       "state": "En desarrollo y pruebas",
       "sector": "Entretenimiento digital y videojuegos",
-      "description": "Juego multijugador de conocimientos futbolísticos basado en pujas, estrategia, preguntas y desafíos. Modalidades presencial y online.",
+      "description": "Estoy desarrollando un juego multijugador que combina conocimientos futbolísticos, estrategia y desafíos. Los participantes ponen a prueba cuánto saben de fútbol, tanto en partidas presenciales como online.",
       "stack": "React, TypeScript, Vite, Supabase, Cloudflare y PWA",
-      "visibility": "Código privado; aplicación desplegada para pruebas.",
-      "goal": "Comercialización como plataforma de entretenimiento y posible expansión a otros deportes y cultura general."
+      "visibility": "Tengo una versión desplegada para pruebas y mantengo el código fuente privado.",
+      "goal": "Mi objetivo es comercializar el juego y explorar su expansión a otros deportes y temáticas de cultura general."
     },
     {
       "id": "diario-de-berrocalejo",
@@ -29,9 +29,8 @@
       "period": "2010–2019; 2026–actualidad",
       "state": "Activo",
       "sector": "Comunicación, información local y cultura",
-      "description": "Proyecto editorial digital independiente sobre actualidad, historia, cultura, patrimonio y acontecimientos de Berrocalejo (Cáceres).",
-      "stack": "WordPress; creación, diseño, gestión web, hosting y correo",
-      "visibility": "Proyecto editorial propio; dominio histórico sin verificación actual."
+      "description": "Creé este periódico digital para divulgar la actualidad, la historia, la cultura y el patrimonio de Berrocalejo, mi pueblo. En 2026 retomé el proyecto.",
+      "stack": "WordPress; creación, diseño, gestión web, hosting y correo"
     },
     {
       "id": "ilustracion-diseno-web",
@@ -39,7 +38,7 @@
       "period": "2010–2025",
       "state": "Finalizado",
       "sector": "Servicios digitales y creativos",
-      "description": "Iniciativa propia de ilustración, diseño web, páginas corporativas, mantenimiento y gestión de servicios digitales.",
+      "description": "Puse en marcha este proyecto para ofrecer servicios de ilustración, diseño y desarrollo web, mantenimiento y gestión de servicios digitales.",
       "stack": "WordPress; creación, diseño, gestión web, hosting y correo"
     },
     {
@@ -48,7 +47,7 @@
       "period": "2010–2015",
       "state": "Finalizado",
       "sector": "Personalización de productos y comercio",
-      "description": "Iniciativa propia de productos personalizados en metal y textil, rotulación y regalos personalizados.",
+      "description": "Creé una iniciativa dedicada a la personalización de productos en metal y textil, rotulación y regalos personalizados.",
       "stack": "WordPress; creación, diseño, gestión web, hosting y correo"
     },
     {
@@ -57,7 +56,7 @@
       "period": "2014–2015",
       "state": "Finalizado",
       "sector": "Moda y textil",
-      "description": "Creación y desarrollo de una marca de ropa propia."
+      "description": "Creé y desarrollé mi propia marca de ropa."
     },
     {
       "id": "diario-el-viso",
@@ -65,8 +64,8 @@
       "period": "2016–2018",
       "state": "Proyecto histórico",
       "sector": "Comunicación local",
-      "description": "Creación, diseño, gestión y mantenimiento de un periódico digital sobre El Viso de San Juan (Toledo).",
-      "stack": "WordPress, hosting y correo. Titularidad no especificada; no se atribuye como producto propio."
+      "description": "Creé, diseñé y mantuve un periódico digital centrado en la información municipal de El Viso de San Juan (Toledo).",
+      "stack": "WordPress, hosting y correo electrónico."
     }
   ],
   "clients": [
@@ -74,7 +73,7 @@
       "name": "JM Moldes",
       "period": "2025–2026",
       "state": "Mantenimiento",
-      "description": "Correduría de seguros. Gestión y mantenimiento web, hosting y correo; autoría original sin confirmar.",
+      "description": "Gestiono y mantengo la web de esta correduría de seguros, además de su hosting y correo electrónico.",
       "stack": "WordPress",
       "url": "https://www.jmmoldes.com/"
     },
@@ -82,35 +81,35 @@
       "name": "Ahorro Construcción",
       "period": "2022–2026",
       "state": "Diseño y mantenimiento",
-      "description": "Creación y diseño de web corporativa para servicios a administradores de fincas, proyectos y obras; hosting y correo.",
+      "description": "Diseñé y desarrollé la web corporativa de esta empresa especializada en servicios a administradores de fincas, proyectos y obras. También gestiono su mantenimiento, hosting y correo electrónico.",
       "stack": "WordPress"
     },
     {
       "name": "Lideratur",
       "period": "2021–2026",
       "state": "Mantenimiento",
-      "description": "Portal de formación para empleados y empresas. Gestión web, hosting y correo; autoría original sin confirmar.",
+      "description": "Gestiono y mantengo el portal de formación para empleados y empresas, así como su hosting y correo electrónico.",
       "stack": "WordPress"
     },
     {
       "name": "Neumáticos Luis",
       "period": "2015–2016",
       "state": "Finalizado",
-      "description": "Creación y diseño de web corporativa de taller de neumáticos; gestión web, hosting y correo.",
+      "description": "Diseñé y desarrollé la web corporativa de un taller especializado en neumáticos y me ocupé de su mantenimiento, hosting y correo electrónico.",
       "stack": "WordPress"
     },
     {
       "name": "Elergis",
       "period": "2022–2024",
       "state": "Finalizado",
-      "description": "Creación y diseño de web corporativa para consultoría energética y fotovoltaica; gestión web, hosting y correo.",
+      "description": "Diseñé y desarrollé la web de una consultora energética especializada en energía fotovoltaica. También gestioné su mantenimiento, hosting y correo electrónico.",
       "stack": "WordPress"
     },
     {
       "name": "JASD",
       "period": "2023–2026",
       "state": "Diseño y mantenimiento",
-      "description": "Creación y diseño de portfolio de ilustración; gestión web, hosting y correo.",
+      "description": "Diseñé y desarrollé esta web para presentar los trabajos de un ilustrador. Me ocupo de su mantenimiento, hosting y correo electrónico.",
       "stack": "WordPress",
       "url": "https://jasd.es/"
     },
@@ -118,7 +117,7 @@
       "name": "Bottas",
       "period": "2021–2022",
       "state": "Finalizado",
-      "description": "Creación y diseño de comercio electrónico de calzado; gestión de tienda, hosting y correo.",
+      "description": "Diseñé y desarrollé una tienda online de calzado y gestioné su mantenimiento, hosting y correo electrónico.",
       "stack": "WordPress y WooCommerce"
     }
   ],
@@ -126,22 +125,22 @@
     {
       "name": "Aplicación de gestión de salas de calderas",
       "period": "2018–2020",
-      "state": "Finalizado; operatividad actual sin confirmar",
-      "description": "Aplicación web a medida para digitalizar y centralizar la gestión de salas de calderas. Cliente no publicado hasta confirmar autorización.",
+      "state": "Finalizado en 2020",
+      "description": "Desarrollé una aplicación web a medida en PHP y MySQL para digitalizar y centralizar la gestión de salas de calderas entre 2018 y 2020.",
       "stack": "PHP y MySQL"
     }
   ],
   "dj": {
     "name": "DJ SaBaS",
     "period": "2000–2025",
-    "state": "Actividad intermitente; última actividad registrada en 2025",
+    "state": "Actividad intermitente hasta 2025",
     "items": [
-      "Fiestas municipales de Berrocalejo (Cáceres), 2000–2006.",
-      "Semifinalista del concurso amateur de DJ de la Comunidad de Madrid, centro comercial Opción (Getafe), 2001.",
-      "Pub en Navalmoral de la Mata (Cáceres), 2001–2002.",
-      "Pub El Burladero (Getafe), 2004.",
-      "Fiestas y eventos privados en Madrid, 2023–2025.",
-      "Fiesta de antiguos alumnos del Colegio Base de Alcobendas, más de 700 asistentes según el titular, 2025."
+      "Actué en las fiestas municipales de Berrocalejo (Cáceres), 2000–2006.",
+      "Fui semifinalista del concurso amateur de DJ de la Comunidad de Madrid, en el centro comercial Opción (Getafe), 2001.",
+      "Actué en un pub de Navalmoral de la Mata (Cáceres), 2001–2002.",
+      "Actué en el Pub El Burladero (Getafe), 2004.",
+      "Participé como DJ en fiestas y eventos privados en Madrid, 2023–2025.",
+      "Fui DJ en la fiesta de antiguos alumnos del Colegio Base de Alcobendas, con más de 700 asistentes, en 2025."
     ]
   },
   "webStack": "WordPress, PHP, MySQL, HTML, CSS, JavaScript, The7, Divi, Elementor, Divi Builder, WPBakery Page Builder, WooCommerce, hosting, dominios y correo electrónico."

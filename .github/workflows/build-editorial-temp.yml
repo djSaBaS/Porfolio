@@ -1,0 +1,48 @@
+# Se regeneran artefactos únicamente en la rama editorial.
+name: Regenerar contenido editorial
+on:
+  push:
+    branches:
+      - fix/voz-personal
+permissions:
+  contents: read
+jobs:
+  regenerate:
+    if: github.ref == 'refs/heads/fix/voz-personal'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      # Se fija la acción y se evita persistir credenciales.
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      # Se preparan las herramientas de compilación y validación.
+      - name: Preparar herramientas
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils
+      # Se valida el código y se generan las páginas y documentos.
+      - name: Construir y comprobar
+        run: |
+          python3 -m unittest discover -s source/tests
+          python3 tools/build_pages.py
+          python3 tools/validate_pages.py
+          node --check assets/app.js
+          node --check assets/portrait.js
+          python3 tools/build_cvs.py
+          for file in assets/cv*.pdf; do
+            pdfinfo "$file" | grep '^Pages:'
+            pdftotext "$file" - | grep -Ei 'según el titular|facilitad[oa]s? por el titular|declarad[oa]s? por el titular' && exit 1 || true
+          done
+      # Se registran exclusivamente las páginas y documentos derivados en la rama editorial.
+      - name: Registrar artefactos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- index.html tech/index.html cv/index.html fuentes/index.html formacion/index.html privacidad/index.html sitemap.xml robots.txt 404.html rrhh about cursos projects casos emprendimiento assets/app.js assets/site.css assets/favicon.svg assets/cv-juan-antonio-sanchez-plaza-senior-php.pdf assets/cv-juan-antonio-sanchez-plaza.pdf assets/cv-completo-juan-antonio-sanchez-plaza.pdf
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Regenera páginas y CV con voz personal'
+          gh auth setup-git
+          git push origin HEAD:refs/heads/fix/voz-personal

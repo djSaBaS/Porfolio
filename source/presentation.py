@@ -83,4 +83,4 @@ def case_body(case, projects):
         # Se evita que una pestaña externa pueda controlar la página de origen.
         body += '<p><a class="button primary" href="' + escape(project['url'], quote=True) + '" target="_blank" rel="noopener noreferrer">Consultar repositorio público ↗</a></p>'
     # Se facilita cambiar de profundidad y contactar desde cualquier caso.
-    return body + '<nav class="case-navigation" aria-label="Continuar explorando"><a class="text-link" href="/tech/#casos">Ver todos los casos ↗</a><a class="text-link" href="/?view=hr#contacto">Contactar ↗</a></nav><p class="source-note">Descripción profesional facilitada por el titular. Los enlaces públicos permiten revisar la documentación disponible; esta página no certifica el código de los proyectos.</p>'
+    return body + '<nav class="case-navigation" aria-label="Continuar explorando"><a class="text-link" href="/tech/#casos">Ver todos los casos ↗</a><a class="text-link" href="/?view=hr#contacto">Contactar ↗</a></nav>'
