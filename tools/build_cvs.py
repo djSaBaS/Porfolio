@@ -35,7 +35,7 @@ def entry(title, period, description, stack=''):
 # Se compone la cabecera común sin información confidencial.
 def header(subtitle):
     # Se conservan el nombre y los canales de contacto ya autorizados.
-    return '<h1>Juan Antonio Sánchez Plaza</h1><p><strong>' + esc(subtitle) + '</strong> · Madrid, España</p><p>juanantoniosanchezplaza@hotmail.com · github.com/djSaBaS · linkedin.com/in/juanantoniosanchezplaza</p><p>djsabas.github.io/Porfolio/ · Actualizado: 30/11/2026</p>'
+    return '<h1>Juan Antonio Sánchez Plaza</h1><p><strong>' + esc(subtitle) + '</strong> · Madrid, España</p><p>juanantoniosanchezplaza@hotmail.com · github.com/djSaBaS · linkedin.com/in/juanantoniosanchezplaza</p><p>djsabas.github.io/Porfolio/ · Actualizado: 01/12/2026</p>'
 
 # Se crea un resumen de los dos productos con su estado real.
 def products_summary():
@@ -56,7 +56,7 @@ def professional_body():
 # Se genera una trayectoria general o completa a partir de los datos existentes.
 def chronology_body(full):
     # Se conserva el perfil técnico como contexto, sin mezclar empleos y proyectos.
-    parts = [header('Trayectoria completa' if full else 'CV profesional y proyectos personales'), '<h2>Perfil profesional</h2><p>Desarrollador web sénior PHP / Full Stack. PHP, MySQL/MariaDB, JavaScript, Python, WordPress y automatización. Desarrollo directo, mantenimiento evolutivo y coordinación técnica.</p><h2>Experiencia profesional</h2>']
+    parts = [header('Trayectoria completa' if full else 'CV profesional y proyectos personales'), '<h2>Perfil profesional</h2><p>Soy desarrollador web sénior especializado en PHP y MySQL/MariaDB. Trabajo con JavaScript, Python y WordPress, desarrollo nuevas funcionalidades, mantengo aplicaciones y automatizo procesos.</p><h2>Experiencia profesional</h2>']
     # Se ordena la experiencia de la más reciente a la histórica.
     events = sorted(CAREER['events'], key=lambda item: (item['start'], item['id']), reverse=True)
     # Se mantienen todos los empleos en ambas versiones.
