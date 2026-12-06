@@ -494,5 +494,59 @@ html[data-mode=tech] .graph-viewport{background-image:radial-gradient(var(--line
 [data-branch=emprendimiento]{--branch:#55b6a8}
 /* Se permite que las tres áreas se adapten a pantallas estrechas. */
 .entrepreneurship-nav{flex-wrap:wrap;width:fit-content;max-width:100%;margin-block:18px}
-/* Se mantienen los controles accesibles en móvil. */
-@media(max-width:600px){.header-actions{flex-wrap:wrap;margin-left:0;width:100%}.mode-switch{flex-wrap:wrap;white-space:normal}.timeline-row.project{padding-left:35px;padding-right:0;text-align:left}.timeline-row.project:after{left:15px;width:20px}}
+/* Se mantiene la presentación de los proyectos independientes en móvil. */
+@media(max-width:600px){.timeline-row.project{padding-left:35px;padding-right:0;text-align:left}.timeline-row.project:after{left:15px;width:20px}}
+
+/* Se ordena la cabecera de tablet y móvil en dos filas diferenciadas. */
+@media(max-width:850px){
+  /* Se asigna una columna flexible al nombre y otra a los controles. */
+  .header-inner{display:grid;grid-template-columns:minmax(0,1fr) max-content;grid-template-areas:"brand actions" "nav nav";column-gap:12px;row-gap:12px;align-items:center}
+  /* Se conserva la firma en la primera fila, a la izquierda. */
+  .header-inner>.brand{grid-area:brand;min-width:0}
+  /* Se coloca el selector y el tema en la primera fila, a la derecha. */
+  .header-inner>.header-actions{grid-area:actions;display:flex;flex-wrap:nowrap;align-items:center;justify-self:end;margin-left:0;width:auto;gap:8px}
+  /* Se sitúan los enlaces de navegación debajo sin competir por la primera fila. */
+  .header-inner>.main-nav{grid-area:nav;order:initial;width:100%;margin:0;min-width:0}
+  /* Se impide que los dos accesos de audiencia se separen verticalmente. */
+  .header-actions .mode-switch{flex-wrap:nowrap;white-space:nowrap;flex-shrink:0}
+  /* Se conserva siempre visible el control de apariencia. */
+  .header-actions #theme-toggle{flex:none}
+}
+/* Se reduce la anchura de la cabecera sin ocultar el nombre profesional. */
+@media(max-width:600px){
+  /* Se recupera espacio útil en pantallas estrechas. */
+  .header-inner{padding:12px 14px;column-gap:8px;row-gap:12px}
+  /* Se presenta la marca de forma compacta y sin desbordamientos. */
+  .header-inner>.brand{gap:6px;min-width:0}
+  /* Se reduce ligeramente el icono para reservar sitio a los controles. */
+  .header-inner .brand-icon{font-size:26px}
+  /* Se conserva el nombre en dos líneas completas. */
+  .header-inner .brand strong{font-size:12px;line-height:1.2}
+  /* Se mantiene el alias identificable con una tipografía secundaria. */
+  .header-inner .brand-alias{font-size:8px}
+  /* Se compacta el selector conservando ambos nombres visibles. */
+  .header-actions .mode-switch{padding:2px;gap:1px;font-size:10px}
+  /* Se crea una superficie táctil consistente en cada vista. */
+  .header-actions .mode-switch a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:7px 7px}
+  /* Se iguala la altura del cambio de tema a los accesos de audiencia. */
+  .header-actions #theme-toggle{width:38px;height:38px}
+  /* Se mantienen los enlaces en la segunda fila y se evita recortarlos. */
+  .header-inner>.main-nav{gap:8px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+  /* Se oculta únicamente la barra del desplazamiento de navegación. */
+  .header-inner>.main-nav::-webkit-scrollbar{display:none}
+}
+/* Se reserva la última reducción para teléfonos muy estrechos. */
+@media(max-width:360px){
+  /* Se minimizan márgenes manteniendo separación visual entre columnas. */
+  .header-inner{padding-inline:10px;column-gap:6px}
+  /* Se conserva el nombre completo aunque la pantalla tenga 320 píxeles. */
+  .header-inner .brand strong{font-size:11px}
+  /* Se reduce el símbolo decorativo antes que ocultar datos importantes. */
+  .header-inner .brand-icon{font-size:23px}
+  /* Se ajustan los botones segmentados sin partir sus etiquetas. */
+  .header-actions .mode-switch a{padding-inline:5px}
+  /* Se evitan espacios innecesarios entre los controles. */
+  .header-inner>.header-actions{gap:5px}
+  /* Se conserva la visibilidad y la pulsación del botón de tema. */
+  .header-actions #theme-toggle{width:36px;height:38px}
+}
