@@ -54,6 +54,12 @@ jobs:
             name="$(basename "$file")"
             pdftotext "$file" "${RUNNER_TEMP}/portfolio-preview/$name.txt"
             cmp "${RUNNER_TEMP}/pdf-original/$name.txt" "${RUNNER_TEMP}/portfolio-preview/$name.txt"
+            # Se bloquea cualquier regresión que exponga versiones corporativas de PHP.
+            if grep -Eq 'PHP (7[.]2|8[.]4)|7[.]2 (a|→) (PHP )?8[.]4' "${RUNNER_TEMP}/portfolio-preview/$name.txt"; then
+              # Se muestra únicamente el nombre del archivo afectado, sin contenido interno.
+              echo "Versión de PHP corporativa publicada en $name" >&2
+              exit 1
+            fi
             pdfinfo "$file" | grep '^Pages:'
             cp "$file" "${RUNNER_TEMP}/portfolio-preview/$name"
             pdftoppm -f 1 -l 1 -r 120 -png "$file" "${RUNNER_TEMP}/portfolio-preview/$name"
