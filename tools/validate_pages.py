@@ -6,6 +6,8 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 # Se compara la representación con la fuente curricular común.
 import json
+# Se detectan versiones técnicas mediante patrones generales, sin publicarlas en las reglas.
+import re
 # Se fija la raíz de los archivos que publica Pages.
 ROOT = Path(__file__).resolve().parents[1]
 # Se mantiene un inventario explícito de las páginas principales generadas.
@@ -39,7 +41,7 @@ for name in PAGES:
     # Se abre únicamente una ruta conocida del constructor.
     content = (ROOT / name).read_text(encoding='utf-8')
     # Se impide divulgar las versiones concretas de los entornos PHP corporativos.
-    if any(version in content for version in ('PHP 7.2', 'PHP 8.4', '7.2 → 8.4', '7.2 a 8.4')):
+    if re.search(r'\bPHP\s+\d+\.\d+\b|\b\d+\.\d+\s*(?:→|a)\s*(?:PHP\s*)?\d+\.\d+\b', content, flags=re.IGNORECASE):
         # Se evita publicar información técnica interna en páginas accesibles.
         errors.append(name + ': versiones corporativas de PHP expuestas')
     # Se inspecciona la página generada, no una copia escrita para las pruebas.

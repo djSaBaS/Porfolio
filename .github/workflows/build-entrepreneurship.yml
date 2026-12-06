@@ -55,7 +55,7 @@ jobs:
             pdftotext "$file" "${RUNNER_TEMP}/portfolio-preview/$name.txt"
             cmp "${RUNNER_TEMP}/pdf-original/$name.txt" "${RUNNER_TEMP}/portfolio-preview/$name.txt"
             # Se bloquea cualquier regresión que exponga versiones corporativas de PHP.
-            if grep -Eq 'PHP (7[.]2|8[.]4)|7[.]2 (a|→) (PHP )?8[.]4' "${RUNNER_TEMP}/portfolio-preview/$name.txt"; then
+            if grep -Eq 'PHP[[:space:]]+[[:digit:]]+[.][[:digit:]]+|[[:digit:]]+[.][[:digit:]]+[[:space:]]*(a|→)[[:space:]]*(PHP[[:space:]]*)?[[:digit:]]+[.][[:digit:]]+' "${RUNNER_TEMP}/portfolio-preview/$name.txt"; then
               # Se muestra únicamente el nombre del archivo afectado, sin contenido interno.
               echo "Versión de PHP corporativa publicada en $name" >&2
               exit 1
