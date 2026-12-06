@@ -205,7 +205,7 @@ for event in sorted([item for item in EVENTS if item['id'] in current_roles], ke
 # Se destaca la mejora cuantificada que sustituye una conciliación manual de nóminas.
 cv_body += '<h2>Proyectos y resultados</h2><h3>Cuadre de nóminas CAM–Épsilon | Python</h3><p>Cruce automático del documento de la Comunidad de Madrid con los importes de nóminas obtenidos de Épsilon. Discrepancias destacadas mediante colores y comentarios en celdas. Ahorro estimado de 8–10 horas de revisión por centro al mes.</p>'
 # Se mantiene el estado real de una migración técnica aún en implantación.
-cv_body += '<h3>Aplicaciones internas de la empresa | PHP · MySQL/MariaDB</h3><p>Desarrollo, mantenimiento y evolución de aplicaciones educativas. Migración de PHP 7.2 a PHP 8.4 en implantación, junto con mejoras de aplicaciones propias y existentes. Código corporativo privado.</p>'
+cv_body += '<h3>Aplicaciones internas de la empresa | PHP · MySQL/MariaDB</h3><p>Desarrollo, mantenimiento y evolución de aplicaciones educativas. Modernización progresiva de la plataforma PHP, junto con mejoras de aplicaciones propias y existentes. Código corporativo privado.</p>'
 # Se facilita el acceso a evidencias técnicas que sí pueden revisarse públicamente.
 cv_body += '<h2>Código público</h2>' + ''.join(f'<article class="cv-entry"><h3>{escape(project["title"])}</h3><p>{escape(project["summary"])}</p><a href="{escape(project["url"])}">{escape(project["url"])}</a></article>' for project in DATA['projects'] if project['repo'] in {'CF7-Limitador-de-Opciones', 'OCR-para-PDF'})
 # Se selecciona formación comprobada y relevante para la candidatura principal.

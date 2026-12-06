@@ -1,7 +1,7 @@
 {
   "profile": "Llevo más de 10 años trabajando en desarrollo web. Mi especialidad es PHP y MySQL/MariaDB, aunque también desarrollo con JavaScript y automatizo procesos con Python. A lo largo de mi trayectoria he desarrollado o mantenido 8 aplicaciones. Analizo las necesidades, diseño la solución y me encargo de implementarla.",
   "heroHr": "Soy desarrollador web sénior especializado en PHP y aplicaciones corporativas. Trabajo tanto en backend como en frontend y utilizo Python para automatizar tareas y mejorar los procesos de trabajo.",
-  "heroTech": "Mi día a día gira en torno a PHP, MySQL/MariaDB, JavaScript y Python. Desarrollo nuevas funcionalidades, mantengo aplicaciones existentes y actualmente estoy implantando la migración de las aplicaciones internas de mi empresa de PHP 7.2 a 8.4.",
+  "heroTech": "Mi día a día gira en torno a PHP, MySQL/MariaDB, JavaScript y Python. Desarrollo nuevas funcionalidades, mantengo aplicaciones existentes y trabajo en la modernización progresiva de aplicaciones PHP corporativas.",
   "contributions": [
     {
       "title": "8 aplicaciones",
@@ -25,11 +25,11 @@
       "stack": [
         "PHP",
         "MySQL/MariaDB",
-        "Migración PHP 7.2 → 8.4",
+        "Modernización progresiva de PHP",
         "Mantenimiento evolutivo"
       ],
-      "hr": "Desarrollo y mantengo las aplicaciones internas de mi empresa. Actualmente trabajo en su modernización de PHP 7.2 a 8.4 y en nuevas funcionalidades para los centros educativos.",
-      "tech": "Defino e implemento soluciones en PHP, desarrollo módulos de gestión y me ocupo del mantenimiento correctivo y evolutivo. Actualmente estoy implantando la migración a PHP 8.4.",
+      "hr": "Desarrollo y mantengo las aplicaciones internas de mi empresa. Actualmente trabajo en la modernización progresiva de su plataforma PHP y en nuevas funcionalidades para los centros educativos.",
+      "tech": "Defino e implemento soluciones en PHP, desarrollo módulos de gestión y me ocupo del mantenimiento correctivo y evolutivo. También impulso la modernización progresiva de las aplicaciones PHP.",
       "blocks": [
         {
           "heading": "Una aplicación que evoluciona con su organización",
@@ -59,7 +59,7 @@
           "heading": "Mi aportación",
           "items": [
             "Desarrollo en PHP y decido las tecnologías, la implementación y la lógica de programación dentro de mi ámbito de trabajo.",
-            "Estoy implantando la migración de PHP 7.2 a PHP 8.4, adaptando las aplicaciones existentes y manteniendo su funcionamiento.",
+            "Modernizo progresivamente las aplicaciones PHP hacia versiones actuales, adaptando las existentes y manteniendo su funcionamiento.",
             "He desarrollado módulos de bienestar del alumnado, mejora del aprendizaje, auditorías docentes e internas y gestión documental de calidad.",
             "Coordino con los equipos de los centros educativos la implantación de las mejoras."
           ]
@@ -83,7 +83,7 @@
         },
         {
           "heading": "Resultado y estado",
-          "text": "Con estas mejoras facilito la comunicación y la gestión educativa. Sigo trabajando en la evolución de las aplicaciones y en la implantación de PHP 8.4."
+          "text": "Con estas mejoras facilito la comunicación y la gestión educativa. Sigo trabajando en la evolución y modernización de las aplicaciones."
         },
         {
           "heading": "Confidencialidad",

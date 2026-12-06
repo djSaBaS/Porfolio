@@ -38,6 +38,10 @@ class PageProbe(HTMLParser):
 for name in PAGES:
     # Se abre únicamente una ruta conocida del constructor.
     content = (ROOT / name).read_text(encoding='utf-8')
+    # Se impide divulgar las versiones concretas de los entornos PHP corporativos.
+    if any(version in content for version in ('PHP 7.2', 'PHP 8.4', '7.2 → 8.4', '7.2 a 8.4')):
+        # Se evita publicar información técnica interna en páginas accesibles.
+        errors.append(name + ': versiones corporativas de PHP expuestas')
     # Se inspecciona la página generada, no una copia escrita para las pruebas.
     probe = PageProbe()
     # Se extraen sus atributos de navegación.

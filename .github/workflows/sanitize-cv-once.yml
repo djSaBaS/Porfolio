@@ -1,0 +1,57 @@
+# Se regeneran una sola vez los PDF tras anonimizar sus fuentes.
+name: Actualizar CV publicos sin versiones corporativas
+# Se dispara exclusivamente al modificar los datos fuente de presentacion.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - source/src/presentation.json
+# Se limita la escritura al commit que sustituye los PDF del portfolio.
+permissions:
+  contents: write
+# Se evita tener dos regeneraciones simultaneas del mismo conjunto de PDF.
+concurrency:
+  group: cv-sanitization-once
+  cancel-in-progress: false
+jobs:
+  regenerate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # Se utiliza una version inmutable de checkout.
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: true
+      # Se habilita la extraccion de texto para comprobar que la salida es segura.
+      - name: Preparar utilidades PDF
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils
+      # Se generan las paginas y las tres versiones de CV con las fuentes revisadas.
+      - name: Construir paginas y PDF
+        run: |
+          python3 tools/build_pages.py
+          python3 tools/build_cvs.py
+          python3 tools/validate_pages.py
+      # Se comprueba cada documento, no solamente el contenido HTML.
+      - name: Validar ausencia de versiones concretas en PDF
+        run: |
+          set -eu
+          for file in assets/cv*.pdf; do
+            if pdftotext "$file" - | grep -Eq 'PHP (7[.]2|8[.]4)|7[.]2 (a|→) (PHP )?8[.]4'; then
+              echo "Referencia de version de PHP encontrada en $(basename "$file")" >&2
+              exit 1
+            fi
+          done
+      # Se sustituyen unicamente los tres PDF con la identidad del bot de GitHub.
+      - name: Guardar PDF actualizados
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/cv-completo-juan-antonio-sanchez-plaza.pdf assets/cv-juan-antonio-sanchez-plaza-senior-php.pdf assets/cv-juan-antonio-sanchez-plaza.pdf
+          if ! git diff --staged --quiet; then
+            git commit -m "Actualizar CV PDF sin divulgar versiones PHP corporativas"
+            git push origin HEAD:main
+          fi
