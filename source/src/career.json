@@ -1203,6 +1203,24 @@
   ],
   "projects": [
     {
+      "repo": "Skill-desarrollo-seguro",
+      "title": "Sabas Secure Development",
+      "tagline": "Seguridad y QA para desarrollar con agentes de IA.",
+      "summary": "He creado un conjunto de skills para integrar seguridad, revisiones y pruebas verificables en flujos de desarrollo asistidos por IA.",
+      "stack": [
+        "Agent Skills",
+        "Python",
+        "PowerShell",
+        "QA y seguridad"
+      ],
+      "detail": "Incluye evaluación de riesgos R0–R4, modelo de amenazas, controles previos al lanzamiento e integración para Codex, Hermes Agent y Google Antigravity IDE. No sustituye una auditoría de seguridad.",
+      "symbol": "⛨",
+      "color": "peach",
+      "url": "https://github.com/djSaBaS/Skill-desarrollo-seguro",
+      "verifiedPublic": true,
+      "checkedAt": "2026-12-07"
+    },
+    {
       "repo": "CF7-Limitador-de-Opciones",
       "title": "CF7 Option Limiter",
       "tagline": "Formularios que conocen sus límites.",
@@ -1234,24 +1252,6 @@
       "symbol": "ılıılı",
       "color": "lavender",
       "url": "https://github.com/djSaBaS/VoxFlow",
-      "verifiedPublic": true,
-      "checkedAt": "2026-11-04"
-    },
-    {
-      "repo": "OCR-para-PDF",
-      "title": "OCR para PDF",
-      "tagline": "Documentos que vuelven a ser útiles.",
-      "summary": "Desarrollé una aplicación de escritorio para convertir documentos escaneados en PDF con texto buscable.",
-      "stack": [
-        "Python",
-        "PyQt6",
-        "Tesseract",
-        "OCRmyPDF"
-      ],
-      "detail": "La aplicación permite elegir idiomas y opciones de rotación, enderezado y limpieza. Integra OCRmyPDF y una alternativa con Tesseract.",
-      "symbol": "Aa↗",
-      "color": "peach",
-      "url": "https://github.com/djSaBaS/OCR-para-PDF",
       "verifiedPublic": true,
       "checkedAt": "2026-11-04"
     },

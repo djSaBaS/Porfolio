@@ -173,6 +173,49 @@
       ]
     },
     {
+      "id": "sabas-secure-development",
+      "title": "Sabas Secure Development",
+      "eyebrow": "DESARROLLO SEGURO CON AGENTES DE IA",
+      "status": "Repositorio público · conjunto de skills",
+      "repo": "Skill-desarrollo-seguro",
+      "stack": [
+        "Agent Skills",
+        "Python",
+        "PowerShell",
+        "Seguridad",
+        "QA"
+      ],
+      "hr": "He creado un conjunto de skills y controles para incorporar seguridad, calidad y verificaciones antes de publicar aplicaciones desarrolladas con agentes de IA.",
+      "tech": "Diseñé un flujo reutilizable de desarrollo asistido por IA con clasificación de riesgos R0–R4, modelo de amenazas, revisiones de seguridad, pruebas y control previo al lanzamiento.",
+      "blocks": [
+        {
+          "heading": "El problema que quería resolver",
+          "text": "Los agentes de programación pueden acelerar el desarrollo, pero no garantizan por sí solos que una modificación respete los requisitos de seguridad, privacidad y calidad. Mi objetivo fue convertir esas comprobaciones en un proceso repetible desde el inicio hasta la entrega."
+        },
+        {
+          "heading": "Cómo lo he organizado",
+          "items": [
+            "sabas-secure-qa coordina revisiones según el riesgo del cambio, con modos FAST, STANDARD, DEEP y RELEASE.",
+            "sabas-threat-model y sabas-security-bootstrap ayudan a identificar riesgos y preparar proyectos con controles desde el inicio.",
+            "sabas-efficient-development delimita el alcance de cada cambio y favorece pruebas dirigidas sin omitir revisiones obligatorias.",
+            "sabas-release-compliance propone 35 comprobaciones legales, de privacidad y técnicas, registrando evidencias y resultados."
+          ]
+        },
+        {
+          "heading": "Integración y comprobaciones",
+          "items": [
+            "El repositorio incluye instaladores y actualizadores para OpenAI Codex, Hermes Agent y Google Antigravity IDE.",
+            "Contiene scripts de validación, autopruebas y verificaciones de integridad SHA-256; incorpora un hook opcional para Codex.",
+            "El flujo identifica los controles aplicables, solicita correcciones cuando es necesario y documenta el estado revisado."
+          ]
+        },
+        {
+          "heading": "Límites y enfoque profesional",
+          "text": "Un resultado PASS indica que se han superado los controles aplicables al estado comprobado, no que un proyecto esté libre de vulnerabilidades. Las pruebas deben ejecutarse en entornos autorizados y los hooks locales requieren revisión antes de utilizarse."
+        }
+      ]
+    },
+    {
       "id": "cf7-option-limiter",
       "title": "CF7 Option Limiter",
       "eyebrow": "CASO CON CÓDIGO PÚBLICO",
@@ -207,39 +250,6 @@
         {
           "heading": "Pruebas y código",
           "text": "En el repositorio incluyo pruebas de creación de límites, validación administrativa, permisos y nonce, además de un flujo de GitHub Actions. Puedes consultar el código y seguir su evolución."
-        }
-      ]
-    },
-    {
-      "id": "ocr-pdf",
-      "title": "OCR para PDF",
-      "eyebrow": "AUTOMATIZACIÓN CON CÓDIGO PÚBLICO",
-      "status": "Repositorio público",
-      "repo": "OCR-para-PDF",
-      "stack": [
-        "Python",
-        "PyQt6",
-        "OCRmyPDF",
-        "Tesseract"
-      ],
-      "hr": "Creé una aplicación de escritorio que convierte documentos escaneados en PDF con texto buscable, desde una interfaz gráfica.",
-      "tech": "Integro OCRmyPDF y Tesseract en una aplicación Python con PyQt6, con opciones de procesamiento, seguimiento del progreso y pruebas automatizadas.",
-      "blocks": [
-        {
-          "heading": "El problema",
-          "text": "Quería poder buscar texto en documentos escaneados sin tener que utilizar herramientas de línea de comandos. Por eso desarrollé una aplicación de escritorio que facilita el procesamiento OCR."
-        },
-        {
-          "heading": "Cómo funciona",
-          "items": [
-            "Interfaz Python con PyQt6, selección de idiomas y opciones de rotación, enderezado y limpieza.",
-            "Flujo principal con OCRmyPDF y alternativa con Tesseract.",
-            "Seguimiento del progreso y comprobación de la disponibilidad de las herramientas auxiliares."
-          ]
-        },
-        {
-          "heading": "Pruebas y código",
-          "text": "El proyecto integra herramientas OCR existentes y automatiza su uso. He incorporado pruebas con pytest y un flujo de GitHub Actions para las utilidades críticas. El código está disponible en mi GitHub."
         }
       ]
     }

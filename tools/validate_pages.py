@@ -92,6 +92,24 @@ for name in PAGES:
         if not target.is_file():
             # Se identifica un enlace roto sin seguirlo por red.
             errors.append(name + ': recurso no encontrado ' + relative)
+# Se preserva la selección pública de cuatro repositorios y se prioriza la skill propia.
+projects = json.loads((ROOT / 'source/src/career.json').read_text(encoding='utf-8'))['projects']
+# Se comprueba que el primer destacado es el conjunto público de skills de seguridad.
+if len(projects) != 4 or projects[0]['repo'] != 'Skill-desarrollo-seguro' or any(project['repo'] == 'OCR-para-PDF' for project in projects):
+    # Se señala una regresión en el catálogo profesional publicado.
+    errors.append('proyectos: selección pública incorrecta')
+# Se confirma que ambas audiencias enlazan al nuevo caso y conservan el repositorio público.
+for name in ['index.html', 'tech/index.html']:
+    # Se lee únicamente el HTML estático publicado para la audiencia correspondiente.
+    page = (ROOT / name).read_text(encoding='utf-8')
+    # Se comprueba el destino interno sin aceptar el caso OCR antiguo como destacado.
+    if '/Porfolio/casos/sabas-secure-development/' not in page or '/Porfolio/casos/ocr-pdf/' in page:
+        # Se evita que una regeneración devuelva el proyecto sustituido.
+        errors.append(name + ': falta el nuevo caso de seguridad')
+    # Se exige el destino exacto del repositorio verificado públicamente.
+    if 'https://github.com/djSaBaS/Skill-desarrollo-seguro' not in page:
+        # Se identifica la pérdida del enlace a la herramienta publicada.
+        errors.append(name + ': falta el repositorio de seguridad')
 # Se comunica un resultado compacto para desarrollo y publicación.
 print(json.dumps({'pages': len(PAGES), 'errors': errors}, ensure_ascii=False))
 # Se entrega un fallo explícito cuando no se cumplen los contratos.

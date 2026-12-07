@@ -1,6 +1,6 @@
 # Juan Antonio Sánchez Plaza · Currículum interactivo
 
-Portfolio estático de Juan Antonio Sánchez Plaza, desarrollador web sénior PHP / Full Stack, para [GitHub Pages](https://djsabas.github.io/Porfolio/), sincronizado con la presentación actual de Sites. Dos vistas principales: RR. HH. y TECH. Desde mi trayectoria también se accede a Emprendimiento, donde presento mis iniciativas propias, trabajos independientes y actividad artística. Incluye 50 hitos, 34 formaciones, cinco casos y cuatro repositorios públicos seleccionados. No se consultan APIs para obtener contenido durante la visita.
+Portfolio estático de Juan Antonio Sánchez Plaza, desarrollador web sénior PHP / Full Stack, para [GitHub Pages](https://djsabas.github.io/Porfolio/), sincronizado con la presentación actual de Sites. Dos vistas principales: RR. HH. y TECH. Desde mi trayectoria también se accede a Emprendimiento, donde presento mis iniciativas propias, trabajos independientes y actividad artística. Incluye 50 hitos, 34 formaciones, cinco casos y cuatro repositorios públicos seleccionados. Sabas Secure Development, mi conjunto público de skills de seguridad, QA y desarrollo asistido por agentes de IA, sustituye al OCR para PDF entre los destacados; el proyecto OCR sigue disponible en GitHub. No se consultan APIs para obtener contenido durante la visita.
 
 Para compartir en LinkedIn, utiliza la URL estable [`/Porfolio/`](https://djsabas.github.io/Porfolio/). La ruta `/Porfolio/rrhh/` redirige a `/?view=hr` dentro del portfolio.
 
