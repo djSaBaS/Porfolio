@@ -9,7 +9,7 @@
     },
     {
       "title": "8–10 h por centro/mes",
-      "text": "Automaticé con Python el cuadre de nóminas CAM–Épsilon. El cruce de importes y el marcado de discrepancias evita revisar nóminas impresas y ahorra unas 8–10 horas por centro al mes."
+      "text": "Automaticé con Python el cuadre de nóminas de la Comunidad de Madrid (CAM). El comparador marca las discrepancias y ahorra unas 8–10 horas de revisión por centro al mes."
     },
     {
       "title": "Hasta 10 centros",
@@ -18,8 +18,125 @@
   ],
   "cases": [
     {
+      "id": "sabas-secure-development",
+      "title": "Sabas Secure Development",
+      "eyebrow": "DESARROLLO SEGURO CON AGENTES DE IA",
+      "status": "Repositorio público · conjunto de skills",
+      "repo": "Skill-desarrollo-seguro",
+      "stack": [
+        "Agent Skills",
+        "Python",
+        "PowerShell",
+        "Seguridad",
+        "QA"
+      ],
+      "hr": "He creado un conjunto de skills y controles para incorporar seguridad, calidad y verificaciones antes de publicar aplicaciones desarrolladas con agentes de IA.",
+      "tech": "Diseñé un flujo reutilizable de desarrollo asistido por IA con clasificación de riesgos R0–R4, modelo de amenazas, revisiones de seguridad, pruebas y control previo al lanzamiento.",
+      "blocks": [
+        {
+          "heading": "El problema que quería resolver",
+          "text": "Los agentes de programación pueden acelerar el desarrollo, pero no garantizan por sí solos que una modificación respete los requisitos de seguridad, privacidad y calidad. Mi objetivo fue convertir esas comprobaciones en un proceso repetible desde el inicio hasta la entrega."
+        },
+        {
+          "heading": "Cómo lo he organizado",
+          "items": [
+            "sabas-secure-qa coordina revisiones según el riesgo del cambio, con modos FAST, STANDARD, DEEP y RELEASE.",
+            "sabas-threat-model y sabas-security-bootstrap ayudan a identificar riesgos y preparar proyectos con controles desde el inicio.",
+            "sabas-efficient-development delimita el alcance de cada cambio y favorece pruebas dirigidas sin omitir revisiones obligatorias.",
+            "sabas-release-compliance propone 35 comprobaciones legales, de privacidad y técnicas, registrando evidencias y resultados."
+          ]
+        },
+        {
+          "heading": "Integración y comprobaciones",
+          "items": [
+            "El repositorio incluye instaladores y actualizadores para OpenAI Codex, Hermes Agent y Google Antigravity IDE.",
+            "Contiene scripts de validación, autopruebas y verificaciones de integridad SHA-256; incorpora un hook opcional para Codex.",
+            "El flujo identifica los controles aplicables, solicita correcciones cuando es necesario y documenta el estado revisado."
+          ]
+        },
+        {
+          "heading": "Límites y enfoque profesional",
+          "text": "Un resultado PASS indica que se han superado los controles aplicables al estado comprobado, no que un proyecto esté libre de vulnerabilidades. Las pruebas deben ejecutarse en entornos autorizados y los hooks locales requieren revisión antes de utilizarse."
+        }
+      ]
+    },
+    {
+      "id": "cf7-option-limiter",
+      "title": "Límites para Contact Form 7",
+      "eyebrow": "CASO CON CÓDIGO PÚBLICO",
+      "status": "Repositorio público",
+      "repo": "CF7-Limitador-de-Opciones",
+      "stack": [
+        "PHP",
+        "WordPress",
+        "JavaScript",
+        "AJAX"
+      ],
+      "hr": "Desarrollé un plugin para controlar la disponibilidad de opciones en formularios de WordPress, con gestión de reglas y comprobación en tiempo real.",
+      "tech": "Integro reglas de disponibilidad, persistencia y administración en Contact Form 7, con validación, pruebas y automatización en GitHub Actions.",
+      "blocks": [
+        {
+          "heading": "El problema",
+          "text": "Necesitaba limitar el número de veces que podía seleccionarse una opción en un formulario y facilitar la gestión de esos límites desde WordPress."
+        },
+        {
+          "heading": "Por qué desarrollar una solución propia",
+          "text": "Probé diferentes plugins, pero las alternativas gratuitas no cubrían todas nuestras necesidades y muchas eran de pago. Por eso decidí desarrollar una solución adaptada a nuestros formularios. En mi GitHub comparto una versión propia similar a la utilizada en la empresa."
+        },
+        {
+          "heading": "Cómo funciona",
+          "items": [
+            "Integración con Contact Form 7 y gestión de reglas desde el editor de formularios.",
+            "Configuración, ampliación y eliminación de límites para impedir nuevas selecciones cuando se alcanza la disponibilidad definida.",
+            "Persistencia de reglas y contadores, reinicios periódicos y comprobación de disponibilidad mediante AJAX.",
+            "Evolución del esquema y documentación de uso para la administración."
+          ]
+        },
+        {
+          "heading": "Pruebas y código",
+          "text": "En el repositorio incluyo pruebas de creación de límites, validación administrativa, permisos y nonce, además de un flujo de GitHub Actions. Puedes consultar el código y seguir su evolución."
+        }
+      ]
+    },
+    {
+      "id": "tutorias-beta",
+      "title": "Estadísticas de tutorías",
+      "eyebrow": "ANÁLISIS TEXTUAL Y VISUALIZACIÓN",
+      "status": "Beta · validación pendiente",
+      "stack": [
+        "Diccionario y reglas",
+        "Puntuaciones",
+        "Semáforos",
+        "Gráfico de radar"
+      ],
+      "hr": "Estoy desarrollando un prototipo que permite revisar las tutorías mediante indicadores visuales. El siguiente paso es contrastarlo con tutores y el equipo de psicología.",
+      "tech": "He desarrollado un sistema de análisis textual mediante diccionarios y puntuaciones, con semáforos y gráficos de radar. Está en fase beta.",
+      "blocks": [
+        {
+          "heading": "De los textos a una vista de conjunto",
+          "text": "He creado un prototipo que analiza textos de tutorías y entrevistas redactados por docentes o profesionales de psicología. Utilizo un diccionario de expresiones para asignar puntuaciones y representar las dimensiones emocional, social, académica, trabajo y psicológica."
+        },
+        {
+          "heading": "Una lectura visual en varios niveles",
+          "items": [
+            "Semáforos por asignaturas de la tutoría, tutorías y alumno.",
+            "Gráfico de radar o tela de araña con todas las dimensiones.",
+            "Series superpuestas para consultar la última tutoría, la evolución del curso y el histórico desde los primeros registros disponibles."
+          ]
+        },
+        {
+          "heading": "Qué representa la evolución",
+          "text": "Mi objetivo es ayudar a los profesionales a visualizar la evolución de los indicadores a partir de los textos disponibles. No es una herramienta de diagnóstico psicológico."
+        },
+        {
+          "heading": "En qué punto estoy",
+          "text": "Estoy trabajando en una versión beta basada en reglas y puntuaciones. El siguiente paso es contrastar sus resultados con tutores y el equipo de psicología. Mantengo el código y los datos de los alumnos dentro de la empresa."
+        }
+      ]
+    },
+    {
       "id": "aplicaciones-internas",
-      "title": "Aplicaciones internas de la empresa",
+      "title": "Mantenimiento y gestión de software corporativo",
       "eyebrow": "EVOLUCIÓN DE APLICACIONES",
       "status": "Proyecto corporativo · código privado",
       "stack": [
@@ -93,28 +210,29 @@
     },
     {
       "id": "nominas-python",
-      "title": "Automatización y cuadre de nóminas CAM–Épsilon",
+      "title": "Cuadre y envío de nóminas de la CAM",
       "eyebrow": "PYTHON EN PROCESOS INTERNOS",
-      "status": "Proyecto corporativo · código privado",
+      "status": "Herramientas corporativas · código privado",
       "stack": [
         "Python",
         "Automatización",
+        "Cifrado de PDF",
         "RR. HH."
       ],
-      "hr": "He desarrollado herramientas en Python para automatizar el envío de nóminas y el cuadre CAM–Épsilon. El comparador ahorra unas 8–10 horas de revisión por centro al mes.",
-      "tech": "Desarrollé un comparador en Python que cruza el documento de la Comunidad de Madrid con las nóminas exportadas de Épsilon y marca los importes que no cuadran.",
+      "hr": "Desarrollé dos herramientas complementarias en Python: una detecta discrepancias en las nóminas de la CAM y ahorra unas 8–10 horas de revisión por centro al mes; la otra cifra cada nómina y la envía de forma individual al empleado.",
+      "tech": "Dos aplicaciones en Python: un comparador que cruza importes y marca discrepancias, y una utilidad independiente que separa el PDF mensual de nóminas de la CAM, cifra cada documento y lo envía a su destinatario.",
       "blocks": [
         {
           "heading": "Dos necesidades de Recursos Humanos",
-          "text": "Desarrollo herramientas en Python para enviar nóminas cifradas y conciliar los importes de los documentos de la CAM con los datos exportados de Épsilon. Trabajo en coordinación con Recursos Humanos."
+          "text": "Desarrollé dos aplicaciones independientes que cubren pasos complementarios del trabajo mensual de Recursos Humanos: comprobar los importes de las nóminas de la Comunidad de Madrid (CAM) y enviar a cada empleado su nómina cifrada."
         },
         {
           "heading": "Volumen y periodicidad",
-          "text": "Con esta herramienta hemos enviado más de diez mil nóminas en más de medio año. La utilizamos mensualmente en los colegios, con una media aproximada de ochenta nóminas por colegio y mes."
+          "text": "Con la herramienta de envío hemos enviado más de diez mil nóminas en más de medio año. La utilizamos mensualmente en los colegios, con una media aproximada de ochenta nóminas por colegio y mes."
         },
         {
           "heading": "Antes y después: el envío mensual",
-          "text": "El proceso manual partía de un PDF con todas las nóminas: había que separarlas una a una y enviar cada documento por correo individualmente. La utilidad automatiza ese trabajo repetitivo en la ejecución mensual.",
+          "text": "Antes había que separar manualmente el PDF mensual con el lote de nóminas y enviar cada documento por separado. La utilidad de envío separa el lote, cifra los PDF individuales y envía a cada empleado únicamente su nómina.",
           "flow": [
             "PDF con el lote mensual de nóminas",
             "Separación de los documentos individuales",
@@ -123,8 +241,8 @@
           ]
         },
         {
-          "heading": "Cuadre CAM–Épsilon: antes y después",
-          "text": "Antes, el personal imprimía las nóminas y revisaba una a una las cantidades frente al documento de la Comunidad de Madrid. Ahora, el desarrollo en Python cruza automáticamente los importes con los datos de nóminas extraídos de Épsilon y marca las discrepancias mediante colores y comentarios en las celdas. Ahorro estimado: 8–10 horas por centro al mes."
+          "heading": "Cuadre de nóminas: antes y después",
+          "text": "Antes se imprimían las nóminas y se revisaban una a una frente al documento de la Comunidad de Madrid. El comparador cruza los importes y marca las discrepancias mediante colores y comentarios en las celdas. Ahorro estimado del cuadre: 8–10 horas por centro al mes."
         },
         {
           "heading": "Mi aportación",
@@ -133,123 +251,6 @@
         {
           "heading": "Privacidad y seguridad",
           "text": "Trabajo con información sensible, por lo que las nóminas se envían cifradas. No comparto datos personales, claves ni código interno de la empresa."
-        }
-      ]
-    },
-    {
-      "id": "tutorias-beta",
-      "title": "Indicadores de tutorías",
-      "eyebrow": "ANÁLISIS TEXTUAL Y VISUALIZACIÓN",
-      "status": "Beta · validación pendiente",
-      "stack": [
-        "Diccionario y reglas",
-        "Puntuaciones",
-        "Semáforos",
-        "Gráfico de radar"
-      ],
-      "hr": "Estoy desarrollando un prototipo que permite revisar las tutorías mediante indicadores visuales. El siguiente paso es contrastarlo con tutores y el equipo de psicología.",
-      "tech": "He desarrollado un sistema de análisis textual mediante diccionarios y puntuaciones, con semáforos y gráficos de radar. Está en fase beta.",
-      "blocks": [
-        {
-          "heading": "De los textos a una vista de conjunto",
-          "text": "He creado un prototipo que analiza textos de tutorías y entrevistas redactados por docentes o profesionales de psicología. Utilizo un diccionario de expresiones para asignar puntuaciones y representar las dimensiones emocional, social, académica, trabajo y psicológica."
-        },
-        {
-          "heading": "Una lectura visual en varios niveles",
-          "items": [
-            "Semáforos por asignaturas de la tutoría, tutorías y alumno.",
-            "Gráfico de radar o tela de araña con todas las dimensiones.",
-            "Series superpuestas para consultar la última tutoría, la evolución del curso y el histórico desde los primeros registros disponibles."
-          ]
-        },
-        {
-          "heading": "Qué representa la evolución",
-          "text": "Mi objetivo es ayudar a los profesionales a visualizar la evolución de los indicadores a partir de los textos disponibles. No es una herramienta de diagnóstico psicológico."
-        },
-        {
-          "heading": "En qué punto estoy",
-          "text": "Estoy trabajando en una versión beta basada en reglas y puntuaciones. El siguiente paso es contrastar sus resultados con tutores y el equipo de psicología. Mantengo el código y los datos de los alumnos dentro de la empresa."
-        }
-      ]
-    },
-    {
-      "id": "sabas-secure-development",
-      "title": "Sabas Secure Development",
-      "eyebrow": "DESARROLLO SEGURO CON AGENTES DE IA",
-      "status": "Repositorio público · conjunto de skills",
-      "repo": "Skill-desarrollo-seguro",
-      "stack": [
-        "Agent Skills",
-        "Python",
-        "PowerShell",
-        "Seguridad",
-        "QA"
-      ],
-      "hr": "He creado un conjunto de skills y controles para incorporar seguridad, calidad y verificaciones antes de publicar aplicaciones desarrolladas con agentes de IA.",
-      "tech": "Diseñé un flujo reutilizable de desarrollo asistido por IA con clasificación de riesgos R0–R4, modelo de amenazas, revisiones de seguridad, pruebas y control previo al lanzamiento.",
-      "blocks": [
-        {
-          "heading": "El problema que quería resolver",
-          "text": "Los agentes de programación pueden acelerar el desarrollo, pero no garantizan por sí solos que una modificación respete los requisitos de seguridad, privacidad y calidad. Mi objetivo fue convertir esas comprobaciones en un proceso repetible desde el inicio hasta la entrega."
-        },
-        {
-          "heading": "Cómo lo he organizado",
-          "items": [
-            "sabas-secure-qa coordina revisiones según el riesgo del cambio, con modos FAST, STANDARD, DEEP y RELEASE.",
-            "sabas-threat-model y sabas-security-bootstrap ayudan a identificar riesgos y preparar proyectos con controles desde el inicio.",
-            "sabas-efficient-development delimita el alcance de cada cambio y favorece pruebas dirigidas sin omitir revisiones obligatorias.",
-            "sabas-release-compliance propone 35 comprobaciones legales, de privacidad y técnicas, registrando evidencias y resultados."
-          ]
-        },
-        {
-          "heading": "Integración y comprobaciones",
-          "items": [
-            "El repositorio incluye instaladores y actualizadores para OpenAI Codex, Hermes Agent y Google Antigravity IDE.",
-            "Contiene scripts de validación, autopruebas y verificaciones de integridad SHA-256; incorpora un hook opcional para Codex.",
-            "El flujo identifica los controles aplicables, solicita correcciones cuando es necesario y documenta el estado revisado."
-          ]
-        },
-        {
-          "heading": "Límites y enfoque profesional",
-          "text": "Un resultado PASS indica que se han superado los controles aplicables al estado comprobado, no que un proyecto esté libre de vulnerabilidades. Las pruebas deben ejecutarse en entornos autorizados y los hooks locales requieren revisión antes de utilizarse."
-        }
-      ]
-    },
-    {
-      "id": "cf7-option-limiter",
-      "title": "CF7 Option Limiter",
-      "eyebrow": "CASO CON CÓDIGO PÚBLICO",
-      "status": "Repositorio público",
-      "repo": "CF7-Limitador-de-Opciones",
-      "stack": [
-        "PHP",
-        "WordPress",
-        "JavaScript",
-        "AJAX"
-      ],
-      "hr": "Desarrollé un plugin para controlar la disponibilidad de opciones en formularios de WordPress, con gestión de reglas y comprobación en tiempo real.",
-      "tech": "Integro reglas de disponibilidad, persistencia y administración en Contact Form 7, con validación, pruebas y automatización en GitHub Actions.",
-      "blocks": [
-        {
-          "heading": "El problema",
-          "text": "Necesitaba limitar el número de veces que podía seleccionarse una opción en un formulario y facilitar la gestión de esos límites desde WordPress."
-        },
-        {
-          "heading": "Por qué desarrollar una solución propia",
-          "text": "Probé diferentes plugins, pero las alternativas gratuitas no cubrían todas nuestras necesidades y muchas eran de pago. Por eso decidí desarrollar una solución adaptada a nuestros formularios. En mi GitHub comparto una versión propia similar a la utilizada en la empresa."
-        },
-        {
-          "heading": "Cómo funciona",
-          "items": [
-            "Integración con Contact Form 7 y gestión de reglas desde el editor de formularios.",
-            "Configuración, ampliación y eliminación de límites para impedir nuevas selecciones cuando se alcanza la disponibilidad definida.",
-            "Persistencia de reglas y contadores, reinicios periódicos y comprobación de disponibilidad mediante AJAX.",
-            "Evolución del esquema y documentación de uso para la administración."
-          ]
-        },
-        {
-          "heading": "Pruebas y código",
-          "text": "En el repositorio incluyo pruebas de creación de límites, validación administrativa, permisos y nonce, además de un flujo de GitHub Actions. Puedes consultar el código y seguir su evolución."
         }
       ]
     }

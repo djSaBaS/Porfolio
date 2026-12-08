@@ -1,3 +1,9 @@
+# 4.0.1 — 2026-12-08
+
+- Reordenados los casos de RR. HH. y TECH para destacar Sabas Secure Development y el limitador de Contact Form 7.
+- Actualizado el caso de nóminas de la CAM para distinguir el comparador del envío individual cifrado.
+- Sincronizados el README y las páginas de ambos perfiles sin exponer código corporativo ni datos de empleados.
+
 # 4.0.0 — 2026-11-05
 
 - Sustituida la presentación anterior por el currículum de dos audiencias, sincronizado con la versión de Sites 4.2.2.
