@@ -1,3 +1,8 @@
+# 4.0.3 — 2026-12-08
+
+- Sustituidos los nombres de las aplicaciones internas por denominaciones funcionales en la trayectoria y en el CV completo.
+- Documentado el criterio para las páginas y los currículums del portfolio.
+
 # 4.0.2 — 2026-12-08
 
 - Alineados los CV sénior PHP y profesional general con los casos destacados del portfolio, empezando por Sabas Secure Development.
