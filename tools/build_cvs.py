@@ -42,8 +42,8 @@ def entry(title, period, description, stack=''):
 # Se compone la cabecera común sin información confidencial.
 def header(subtitle):
     # Se conservan el nombre y los canales de contacto ya autorizados.
-    # La fecha se actualiza solo en los dos PDF de esta revisión.
-    updated = '08/12/2026' if subtitle != 'Trayectoria completa' else '01/12/2026'
+    # Los tres currículums reflejan la revisión editorial del portfolio.
+    updated = '08/12/2026'
     return '<h1>Juan Antonio Sánchez Plaza</h1><p><strong>' + esc(subtitle) + '</strong> · Madrid, España</p><p>juanantoniosanchezplaza@hotmail.com · github.com/djSaBaS · linkedin.com/in/juanantoniosanchezplaza</p><p>djsabas.github.io/Porfolio/ · Actualizado: ' + updated + '</p>'
 
 # Se crea un resumen de los dos productos con su estado real.

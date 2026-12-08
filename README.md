@@ -32,6 +32,6 @@ Las páginas de RR. HH. y TECH contienen HTML indexable con el nombre completo e
 
 GitHub Pages utiliza `main` y la carpeta raíz. Los archivos HTML de la raíz y sus secciones ya están construidos; `.nojekyll` conserva su tratamiento estático. Antes de integrar un cambio, regenera, valida y revisa su PR. No es necesario instalar Python ni ejecutar un backend en el alojamiento.
 
-Las rutas antiguas de sobre mí, cursos y proyectos conducen a las secciones actuales mediante destinos locales fijos. Los casos corporativos se describen sin enlaces privados, código empresarial, nóminas o registros de alumnos. La beta de tutorías conserva su validación pendiente y la modernización técnica su estado de evolución.
+Las rutas antiguas de sobre mí, cursos y proyectos conducen a las secciones actuales mediante destinos locales fijos. Los casos corporativos se describen sin enlaces privados, código empresarial, nóminas o registros de alumnos. En las páginas, fichas y currículums se emplean denominaciones funcionales, como «software corporativo propio de la empresa» y «software especializado de RR. HH.», en lugar de los nombres de las aplicaciones internas. La beta de tutorías conserva su validación pendiente y la modernización técnica su estado de evolución.
 
 Las preferencias de tema y audiencia se guardan solo en el navegador; no hay formularios de envío, analítica añadida o cuentas de usuario. El código ofrece estructura accesible, estados textuales y navegación por teclado. SonarQube y escáneres dedicados no forman parte de una certificación de esta entrega.
