@@ -10,17 +10,24 @@ import subprocess
 import tempfile
 # Se resuelven rutas relativas al propio repositorio.
 from pathlib import Path
+# Se importa solo el renderizador local de los destacados profesionales.
+import sys
 
 # Se identifica la raíz sin depender del directorio de ejecución.
 ROOT = Path(__file__).resolve().parents[1]
 # Se fija el destino autorizado de los documentos.
 ASSETS = ROOT / 'assets'
+# Se reutiliza el catálogo del portfolio sin duplicar la lógica editorial.
+sys.path.insert(0, str(ROOT / 'source'))
+from presentation import cv_highlights
 # Se carga la cronología profesional normalizada.
 CAREER = json.loads((ROOT / 'source/src/career.json').read_text(encoding='utf-8'))
 # Se carga el catálogo de emprendimiento aprobado.
 ENTRE = json.loads((ROOT / 'source/src/emprendimiento.json').read_text(encoding='utf-8'))
+# Se lee el mismo orden de casos que ven las dos audiencias en el portfolio.
+PRESENTATION = json.loads((ROOT / 'source/src/presentation.json').read_text(encoding='utf-8'))
 # Se mantiene un estilo de impresión A4, sin recursos remotos ni JavaScript.
-CSS = '@page{size:A4;margin:13mm}body{font-family:Arial,sans-serif;font-size:10pt;line-height:1.32;color:#17212b}h1{font-size:23pt;margin:0 0 4pt}h2{font-size:14pt;color:#18554e;border-bottom:1px solid #aebdbb;margin:14pt 0 6pt;break-after:avoid}h3{font-size:11pt;margin:8pt 0 2pt;break-after:avoid}p{margin:2pt 0 5pt}article{break-inside:avoid}a{color:#18554e;text-decoration:none}ul{margin:3pt 0 6pt;padding-left:17pt}.compact{font-size:9pt;line-height:1.23}.compact h2{margin:9pt 0 3pt}.compact h3{margin:6pt 0 2pt}'
+CSS = '@page{size:A4;margin:13mm}body{font-family:Arial,sans-serif;font-size:10pt;line-height:1.32;color:#17212b}h1{font-size:23pt;margin:0 0 4pt}h2{font-size:14pt;color:#18554e;border-bottom:1px solid #aebdbb;margin:14pt 0 6pt;break-after:avoid}h3{font-size:11pt;margin:8pt 0 2pt;break-after:avoid}p{margin:2pt 0 5pt}article{break-inside:avoid}a{color:#18554e;text-decoration:none}ul{margin:3pt 0 6pt;padding-left:17pt}.compact{font-size:9pt;line-height:1.23}.compact h2{margin:9pt 0 3pt}.compact h3{margin:6pt 0 2pt}.compact .cv-training{break-before:page}.general{line-height:1.28}.general h2{margin-top:12pt}.general h3{margin-top:7pt}'
 
 # Se escapa cualquier valor editorial antes de incorporarlo al HTML.
 def esc(value):
@@ -35,7 +42,9 @@ def entry(title, period, description, stack=''):
 # Se compone la cabecera común sin información confidencial.
 def header(subtitle):
     # Se conservan el nombre y los canales de contacto ya autorizados.
-    return '<h1>Juan Antonio Sánchez Plaza</h1><p><strong>' + esc(subtitle) + '</strong> · Madrid, España</p><p>juanantoniosanchezplaza@hotmail.com · github.com/djSaBaS · linkedin.com/in/juanantoniosanchezplaza</p><p>djsabas.github.io/Porfolio/ · Actualizado: 01/12/2026</p>'
+    # La fecha se actualiza solo en los dos PDF de esta revisión.
+    updated = '08/12/2026' if subtitle != 'Trayectoria completa' else '01/12/2026'
+    return '<h1>Juan Antonio Sánchez Plaza</h1><p><strong>' + esc(subtitle) + '</strong> · Madrid, España</p><p>juanantoniosanchezplaza@hotmail.com · github.com/djSaBaS · linkedin.com/in/juanantoniosanchezplaza</p><p>djsabas.github.io/Porfolio/ · Actualizado: ' + updated + '</p>'
 
 # Se crea un resumen de los dos productos con su estado real.
 def products_summary():
@@ -64,7 +73,12 @@ def chronology_body(full):
         # Se evita atribuir los proyectos independientes a una relación laboral.
         if event['kind'] == 'work':
             # Se conserva la descripción y el periodo facilitados por el titular.
-            parts.append(entry(event['title'] + ' · ' + event['entity'], event['dates'], event['summary'], ', '.join(event['skills'])))
+            # El CV completo conserva su redacción; la selección usa la síntesis actualizada.
+            summary = event['summary'] if full else event.get('cvSummary', event['summary'])
+            parts.append(entry(event['title'] + ' · ' + event['entity'], event['dates'], summary, ', '.join(event['skills'])))
+    # El CV general incorpora los casos del portfolio sin cambiar la trayectoria completa.
+    if not full:
+        parts.append(cv_highlights(PRESENTATION, CAREER['projects']))
     # Se describen los productos propios, incluyendo los estados de actividad.
     parts.append('<h2>Emprendimiento y proyectos propios</h2>')
     # Se publica el catálogo independiente sin atribuir titularidad no confirmada.
@@ -107,9 +121,11 @@ def chronology_body(full):
     return ''.join(parts)
 
 # Se prepara un documento independiente y sin recursos externos.
-def document(title, body, compact=False):
+def document(title, body, compact=False, general=False):
     # Se mantiene la codificación y el idioma correctos.
-    return '<!doctype html><html lang="es"><head><meta charset="utf-8"><title>' + esc(title) + '</title><style>' + CSS + '</style></head><body' + (' class="compact"' if compact else '') + '>' + body + '</body></html>'
+    # Se ajusta el espaciado del CV general sin alterar la trayectoria completa.
+    layout = 'compact' if compact else 'general' if general else ''
+    return '<!doctype html><html lang="es"><head><meta charset="utf-8"><title>' + esc(title) + '</title><style>' + CSS + '</style></head><body class="' + layout + '">' + body + '</body></html>'
 
 # Se construye cada PDF y se comprueba que contiene texto recuperable.
 def generate():
@@ -136,7 +152,7 @@ def generate():
             # Se crea un HTML exclusivamente a partir de datos locales.
             source = tmp / (filename + '.html')
             # Se codifican los acentos y el marcado con UTF-8.
-            source.write_text(document(filename, body, compact), encoding='utf-8')
+            source.write_text(document(filename, body, compact, general=filename == 'cv-juan-antonio-sanchez-plaza.pdf'), encoding='utf-8')
             # Se reserva el resultado fuera del árbol público.
             output = tmp / filename
             # Se utiliza un perfil temporal y se desactiva la red de fondo del navegador.

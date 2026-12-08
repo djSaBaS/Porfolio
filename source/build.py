@@ -7,7 +7,7 @@ from graph import metro_graph, hero_graph, graph_legend
 # Se trabaja con rutas locales determinadas por el propio proyecto.
 from pathlib import Path
 # Se generan casos y resúmenes desde datos editoriales escapados.
-from presentation import cases_section, contribution_section, education_selection, case_body, case_path
+from presentation import cases_section, contribution_section, education_selection, case_body, case_path, cv_highlights
 # Se compone la tercera área desde un catálogo editorial independiente.
 from emprendimiento import entrepreneurship_pages, entrepreneurship_cv
 # Se fija la raíz de esta implementación independiente.
@@ -201,17 +201,13 @@ current_roles = {'work-humanitas-responsable-desarrollo-web', 'work-consultora-r
 # Se presentan los cargos oficiales sin inventar coordinación de personal.
 for event in sorted([item for item in EVENTS if item['id'] in current_roles], key=lambda item: item['start'], reverse=True):
     # Se mantiene el contexto de empresa, fechas y responsabilidades contrastadas.
-    cv_body += f'<article class="cv-entry"><h3>{escape(event["title"])}</h3><p>{escape(event["entity"])} | {escape(event["dates"])}</p><p>{escape(event["summary"])}</p></article>'
-# Se destaca la mejora cuantificada que sustituye una conciliación manual de nóminas.
-cv_body += '<h2>Proyectos y resultados</h2><h3>Cuadre de nóminas CAM–Épsilon | Python</h3><p>Cruce automático del documento de la Comunidad de Madrid con los importes de nóminas obtenidos de Épsilon. Discrepancias destacadas mediante colores y comentarios en celdas. Ahorro estimado de 8–10 horas de revisión por centro al mes.</p>'
-# Se mantiene el estado real de una migración técnica aún en implantación.
-cv_body += '<h3>Aplicaciones internas de la empresa | PHP · MySQL/MariaDB</h3><p>Desarrollo, mantenimiento y evolución de aplicaciones educativas. Modernización progresiva de la plataforma PHP, junto con mejoras de aplicaciones propias y existentes. Código corporativo privado.</p>'
-# Se facilita el acceso a evidencias técnicas que sí pueden revisarse públicamente.
-cv_body += '<h2>Código público</h2>' + ''.join(f'<article class="cv-entry"><h3>{escape(project["title"])}</h3><p>{escape(project["summary"])}</p><a href="{escape(project["url"])}">{escape(project["url"])}</a></article>' for project in DATA['projects'] if project['repo'] in {'CF7-Limitador-de-Opciones', 'OCR-para-PDF'})
+    cv_body += f'<article class="cv-entry"><h3>{escape(event["title"])}</h3><p>{escape(event["entity"])} | {escape(event["dates"])}</p><p>{escape(event.get("cvSummary", event["summary"]))}</p></article>'
+# Se reutilizan el orden y los casos del portfolio, sin enlazar repositorios privados.
+cv_body += cv_highlights(PRESENTATION, DATA['projects'])
 # Se selecciona formación comprobada y relevante para la candidatura principal.
 selected_training = {'edu-python-essentials-2', 'edu-ifcd0210', 'edu-ifcd0112', 'edu-ifct0509', 'edu-master-fullstack-inesem'}
 # Se conserva el tipo de acreditación y no se equipara el máster privado a un título oficial.
-cv_body += '<h2>Formación y certificaciones</h2>'
+cv_body += '<h2 class="cv-training">Formación y certificaciones</h2>'
 # Se añade la formación relevante sin duplicar cursos históricos.
 for event in sorted([item for item in EVENTS if item['id'] in selected_training], key=lambda item: item['start'], reverse=True):
     # Se presenta el centro emisor y el tipo real de formación.

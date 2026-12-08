@@ -19,6 +19,7 @@
   "cases": [
     {
       "id": "sabas-secure-development",
+      "cv": "Skills públicas para desarrollo asistido por IA: revisión de seguridad, pruebas y controles previos a publicación.",
       "title": "Sabas Secure Development",
       "eyebrow": "DESARROLLO SEGURO CON AGENTES DE IA",
       "status": "Repositorio público · conjunto de skills",
@@ -62,6 +63,7 @@
     },
     {
       "id": "cf7-option-limiter",
+      "cv": "Plugin público de WordPress para limitar opciones en Contact Form 7 y comprobar su disponibilidad en tiempo real.",
       "title": "Límites para Contact Form 7",
       "eyebrow": "CASO CON CÓDIGO PÚBLICO",
       "status": "Repositorio público",
@@ -100,6 +102,7 @@
     },
     {
       "id": "tutorias-beta",
+      "cv": "Beta de análisis de tutorías con semáforos y gráficos de evolución. Pendiente de contraste con tutores y psicología.",
       "title": "Estadísticas de tutorías",
       "eyebrow": "ANÁLISIS TEXTUAL Y VISUALIZACIÓN",
       "status": "Beta · validación pendiente",
@@ -136,6 +139,7 @@
     },
     {
       "id": "aplicaciones-internas",
+      "cv": "Desarrollo, mantenimiento y modernización gradual de aplicaciones corporativas en PHP y MySQL/MariaDB.",
       "title": "Mantenimiento y gestión de software corporativo",
       "eyebrow": "EVOLUCIÓN DE APLICACIONES",
       "status": "Proyecto corporativo · código privado",
@@ -210,6 +214,7 @@
     },
     {
       "id": "nominas-python",
+      "cv": "Dos herramientas en Python: el comparador de importes ahorra 8–10 horas de revisión por centro al mes; la otra cifra cada nómina de la CAM y la envía a su empleado.",
       "title": "Cuadre y envío de nóminas de la CAM",
       "eyebrow": "PYTHON EN PROCESOS INTERNOS",
       "status": "Herramientas corporativas · código privado",

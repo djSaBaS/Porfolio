@@ -84,3 +84,20 @@ def case_body(case, projects):
         body += '<p><a class="button primary" href="' + escape(project['url'], quote=True) + '" target="_blank" rel="noopener noreferrer">Consultar repositorio público ↗</a></p>'
     # Se facilita cambiar de profundidad y contactar desde cualquier caso.
     return body + '<nav class="case-navigation" aria-label="Continuar explorando"><a class="text-link" href="/tech/#casos">Ver todos los casos ↗</a><a class="text-link" href="/?view=hr#contacto">Contactar ↗</a></nav>'
+
+# Se comparte el mismo orden de destacados entre el portfolio y los CV de selección.
+def cv_highlights(presentation, projects):
+    # Se enlaza únicamente el código que ya se verificó como público.
+    public = {item['repo']: item['url'] for item in projects if item['verifiedPublic']}
+    # Se conserva la estructura lineal del CV HTML y de los PDF.
+    entries = []
+    for case in presentation['cases']:
+        # El título y el resumen proceden de la fuente editorial y se escapan al renderizar.
+        link = public.get(case.get('repo'))
+        # Se limita el vínculo a la ruta del repositorio público conocido.
+        if link and link == 'https://github.com/djSaBaS/' + case['repo']:
+            anchor = '<p><a href="' + escape(link, quote=True) + '">' + escape(link) + '</a></p>'
+        else:
+            anchor = ''
+        entries.append('<article class="cv-entry"><h3>' + escape(case['title']) + '</h3><p>' + escape(case['cv']) + '</p>' + anchor + '</article>')
+    return '<h2>Proyectos destacados</h2>' + ''.join(entries)
