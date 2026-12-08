@@ -1,3 +1,8 @@
+# 4.0.2 — 2026-12-08
+
+- Alineados los CV sénior PHP y profesional general con los casos destacados del portfolio, empezando por Sabas Secure Development.
+- Diferenciados el cuadre de nóminas de la CAM y su envío individual cifrado.
+
 # 4.0.1 — 2026-12-08
 
 - Reordenados los casos de RR. HH. y TECH para destacar Sabas Secure Development y el limitador de Contact Form 7.
