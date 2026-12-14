@@ -152,8 +152,12 @@ def document_page(title, body, path, description=None):
     description = description or title + ' de Juan Antonio Sánchez Plaza.'
     # Se identifica al profesional por su nombre completo en la pestaña del navegador.
     document_title = ('Juan Antonio Sánchez Plaza | CV desarrollador sénior PHP / Full Stack' if path == 'cv' else title if title == DATA['profile']['name'] else title + ' · ' + DATA['profile']['name'])
+    # Se ofrece el mismo menú en todas las páginas secundarias.
+    site_menu = '<nav class="site-menu" aria-label="Menú del portfolio"><a href="/?view=hr">Inicio</a><a href="/tech/">TECH</a><a href="/formacion/">Formación</a><a href="/emprendimiento/">Proyectos personales</a><a href="/cv/">CV</a><a href="/?view=hr#contacto">Contacto</a></nav>'
+    # Se mantiene el contacto visible también al pie de cada página.
+    site_footer = '<footer class="site-menu-footer"><p>Juan Antonio Sánchez Plaza · <a href="mailto:juanantoniosanchezplaza@hotmail.com">juanantoniosanchezplaza@hotmail.com</a> · <a href="tel:+34670726330">670 726 330</a></p></footer>'
     # Se mantienen SEO básico y estilos compartidos también en páginas secundarias.
-    content = f'<!-- Se sirve una página estática accesible. -->\n<!doctype html>\n<!-- Se identifica el idioma del documento. -->\n<html lang="es">\n<!-- Se declaran metadatos del documento. -->\n<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(document_title)}</title><meta name="author" content="Juan Antonio Sánchez Plaza"><meta name="description" content="{escape(description)}"><link rel="canonical" href="{ORIGIN}/{path}/"><link rel="stylesheet" href="/assets/site.css"><link rel="icon" href="/assets/favicon.svg"></head>\n<!-- Se mantiene un diseño sencillo adecuado para lectura e impresión. -->\n<body><main class="document-page"><a class="text-link" href="/?view=hr">← Volver al currículum interactivo</a><h1>{escape(title)}</h1>{body}</main></body>\n<!-- Se cierra el documento informativo. -->\n</html>'
+    content = f'<!-- Se sirve una página estática accesible. -->\n<!doctype html>\n<!-- Se identifica el idioma del documento. -->\n<html lang="es">\n<!-- Se declaran metadatos del documento. -->\n<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(document_title)}</title><meta name="author" content="Juan Antonio Sánchez Plaza"><meta name="description" content="{escape(description)}"><link rel="canonical" href="{ORIGIN}/{path}/"><link rel="stylesheet" href="/assets/site.css"><link rel="icon" href="/assets/favicon.svg"></head>\n<!-- Se mantiene un diseño sencillo adecuado para lectura e impresión. -->\n<body><main class="document-page">{site_menu}<h1>{escape(title)}</h1>{body}{site_footer}</main></body>\n<!-- Se cierra el documento informativo. -->\n</html>'
     # Se garantiza que cada ruta dispone de su propia carpeta estática.
     target = DIST / path / 'index.html'
     # Se crea únicamente el contenedor necesario para el documento.
@@ -182,7 +186,7 @@ document_page('Formación y cursos', education_body, 'formacion', 'Formación of
 # Se presenta una versión enfocada en desarrollo sénior PHP y Full Stack, distinta de la trayectoria histórica.
 cv_body = ('<p><strong>DESARROLLADOR WEB SÉNIOR PHP / FULL STACK</strong> · Madrid, España</p>'
            '<p>PHP · MySQL/MariaDB · JavaScript · jQuery · Bootstrap · Python · WordPress</p>'
-           '<p><a href="mailto:juanantoniosanchezplaza@hotmail.com">juanantoniosanchezplaza@hotmail.com</a> · '
+            '<p><a href="mailto:juanantoniosanchezplaza@hotmail.com">juanantoniosanchezplaza@hotmail.com</a> · <a href="tel:+34670726330">670 726 330</a> · '
            '<a href="https://www.linkedin.com/in/juanantoniosanchezplaza/">LinkedIn</a> · '
            '<a href="https://github.com/djSaBaS">GitHub</a></p>'
            '<p><a class="button primary" href="/assets/cv-juan-antonio-sanchez-plaza-senior-php.pdf" download>Descargar CV sénior PHP en PDF</a></p>'

@@ -1243,18 +1243,18 @@
       "repo": "VoxFlow",
       "title": "VoxFlow",
       "tagline": "Del texto a la voz.",
-      "summary": "Creé una aplicación de escritorio para convertir texto en voz y exportar el audio.",
+      "summary": "Creé una aplicación de escritorio para convertir texto en voz, visualizar la onda y guardar el audio generado.",
       "stack": [
         "Python",
-        "Flet",
+        "CustomTkinter",
         "Coqui TTS"
       ],
-      "detail": "Desarrollé una interfaz de síntesis de voz con selección de voces, visualización de onda y exportación WAV.",
+      "detail": "Interfaz CustomTkinter con selección de voces, visualizador de onda, Guardar Audio y guardar/cargar configuración. Rescatado y puesto al día en diciembre de 2026, con CI en verde en GitHub Actions.",
       "symbol": "ılıılı",
       "color": "lavender",
       "url": "https://github.com/djSaBaS/VoxFlow",
       "verifiedPublic": true,
-      "checkedAt": "2026-11-04"
+      "checkedAt": "2026-12-14"
     },
     {
       "repo": "directorio-viso-san-juan",

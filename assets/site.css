@@ -551,6 +551,18 @@ html[data-mode=tech] .graph-viewport{background-image:radial-gradient(var(--line
   .header-actions #theme-toggle{width:36px;height:38px}
 }
 
+/* Menú común y contacto visible (diciembre de 2026). */
+.site-menu{display:flex;flex-wrap:wrap;gap:10px 22px;padding-bottom:22px;margin-bottom:28px;border-bottom:1px solid var(--line);font-size:13px}
+.site-menu a{color:var(--muted)}
+.site-menu a:hover{color:var(--accent)}
+.site-menu-footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.hero-contact{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:13px}
+.hero-contact a{color:var(--accent);overflow-wrap:anywhere}
+.personal-projects{margin-bottom:34px}
+.personal-projects .eyebrow{margin-bottom:16px}
+.contact-section .contact-email{display:block;margin-top:12px}
+@media print{.site-menu,.site-menu-footer{display:none!important}}
+
 /* Se superponen las dos imágenes originales dentro de un control accesible. */
 .portrait-swap{display:grid;position:relative;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:transparent;overflow:hidden;cursor:pointer;color:inherit}
 /* Se conserva el encuadre de la fotografía al mostrar la ilustración. */
