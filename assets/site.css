@@ -498,7 +498,7 @@ html[data-mode=tech] .graph-viewport{background-image:radial-gradient(var(--line
 @media(max-width:600px){.timeline-row.project{padding-left:35px;padding-right:0;text-align:left}.timeline-row.project:after{left:15px;width:20px}}
 
 /* Se ordena la cabecera de tablet y móvil en dos filas diferenciadas. */
-@media(max-width:850px){
+@media(max-width:1150px){
   /* Se asigna una columna flexible al nombre y otra a los controles. */
   .header-inner{display:grid;grid-template-columns:minmax(0,1fr) max-content;grid-template-areas:"brand actions" "nav nav";column-gap:12px;row-gap:12px;align-items:center}
   /* Se conserva la firma en la primera fila, a la izquierda. */
