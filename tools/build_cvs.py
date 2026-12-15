@@ -43,8 +43,8 @@ def entry(title, period, description, stack=''):
 def header(subtitle):
     # Se conservan el nombre y los canales de contacto ya autorizados.
     # Los tres currículums reflejan la revisión editorial del portfolio.
-    updated = '08/12/2026'
-    return '<h1>Juan Antonio Sánchez Plaza</h1><p><strong>' + esc(subtitle) + '</strong> · Madrid, España</p><p>juanantoniosanchezplaza@hotmail.com · github.com/djSaBaS · linkedin.com/in/juanantoniosanchezplaza</p><p>djsabas.github.io/Porfolio/ · Actualizado: ' + updated + '</p>'
+    updated = '15/12/2026'
+    return '<h1>Juan Antonio Sánchez Plaza</h1><p><strong>' + esc(subtitle) + '</strong> · Madrid, España</p><p>juanantoniosanchezplaza@hotmail.com · 670 726 330 · github.com/djSaBaS · linkedin.com/in/juanantoniosanchezplaza</p><p>djsabas.github.io/Porfolio/ · Actualizado: ' + updated + '</p>'
 
 # Se crea un resumen de los dos productos con su estado real.
 def products_summary():
@@ -58,7 +58,7 @@ def professional_body():
     # Se conserva el cuerpo normalizado a partir del perfil, sin repetir la cabecera.
     profile = '<h2>Perfil profesional</h2>'
     # Se separa la navegación y la cabecera originales del documento.
-    main = content.split(profile, 1)[1].split('</main>', 1)[0]
+    main = content.split(profile, 1)[1].split('</main>', 1)[0].split('<footer', 1)[0]
     # Se incluye únicamente el contenido profesional y los proyectos autorizados.
     return header('CV sénior PHP / Full Stack') + profile + main
 
